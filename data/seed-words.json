@@ -1,0 +1,362 @@
+[
+ {
+  "answer": "CARTA",
+  "clue": "Magna __, documento de 1215"
+ },
+ {
+  "answer": "RUMOR",
+  "clue": "Zum-zum sem confirmação"
+ },
+ {
+  "answer": "ERRAR",
+  "clue": "“__ é humano”, diz o ditado"
+ },
+ {
+  "answer": "CORTE",
+  "clue": "Séquito do rei; tribunal"
+ },
+ {
+  "answer": "REMAR",
+  "clue": "Mover barco com remos"
+ },
+ {
+  "answer": "ABRIR",
+  "clue": "“__ alas!”: dar passagem"
+ },
+ {
+  "answer": "AMOR",
+  "clue": "Sentimento de Romeu e Julieta"
+ },
+ {
+  "answer": "ALMA",
+  "clue": "Parte imaterial do ser"
+ },
+ {
+  "answer": "AREIA",
+  "clue": "Matéria-prima da ampulheta"
+ },
+ {
+  "answer": "ARARA",
+  "clue": "Ave colorida que imita vozes"
+ },
+ {
+  "answer": "BANANA",
+  "clue": "Fruta que o macaco adora"
+ },
+ {
+  "answer": "BRASIL",
+  "clue": "Pátria de Santos Dumont"
+ },
+ {
+  "answer": "CAFE",
+  "clue": "Bebida de grão torrado"
+ },
+ {
+  "answer": "CHAVE",
+  "clue": "Abre a fechadura"
+ },
+ {
+  "answer": "CHUVA",
+  "clue": "Água que cai das nuvens"
+ },
+ {
+  "answer": "COBRA",
+  "clue": "Réptil que rasteja"
+ },
+ {
+  "answer": "CORAL",
+  "clue": "Forma recifes no mar"
+ },
+ {
+  "answer": "DADO",
+  "clue": "Cubo do jogo de azar"
+ },
+ {
+  "answer": "DOCE",
+  "clue": "Brigadeiro é um"
+ },
+ {
+  "answer": "ESCOLA",
+  "clue": "Tem aulas e recreio"
+ },
+ {
+  "answer": "ESTRELA",
+  "clue": "Astro que brilha à noite"
+ },
+ {
+  "answer": "FACA",
+  "clue": "Corta o bife à mesa"
+ },
+ {
+  "answer": "FESTA",
+  "clue": "Tem bolo, balões e parabéns"
+ },
+ {
+  "answer": "FOGO",
+  "clue": "O bombeiro o apaga"
+ },
+ {
+  "answer": "GATO",
+  "clue": "Felino que mia"
+ },
+ {
+  "answer": "GELO",
+  "clue": "Água no estado sólido"
+ },
+ {
+  "answer": "LEAO",
+  "clue": "Rei da selva"
+ },
+ {
+  "answer": "LIVRO",
+  "clue": "Tem capítulos e páginas"
+ },
+ {
+  "answer": "LUA",
+  "clue": "Satélite da Terra"
+ },
+ {
+  "answer": "LUZ",
+  "clue": "Vence a escuridão"
+ },
+ {
+  "answer": "MAR",
+  "clue": "Onde navegam os navios"
+ },
+ {
+  "answer": "MESA",
+  "clue": "Onde se serve o jantar"
+ },
+ {
+  "answer": "MUNDO",
+  "clue": "Globo terrestre"
+ },
+ {
+  "answer": "NAVIO",
+  "clue": "Transatlântico"
+ },
+ {
+  "answer": "NUVEM",
+  "clue": "Branca, passeia pelo céu"
+ },
+ {
+  "answer": "OCEANO",
+  "clue": "Atlântico ou Pacífico"
+ },
+ {
+  "answer": "OLHO",
+  "clue": "Órgão da visão"
+ },
+ {
+  "answer": "OVO",
+  "clue": "A galinha o põe"
+ },
+ {
+  "answer": "PAO",
+  "clue": "Alimento do café da manhã"
+ },
+ {
+  "answer": "PEIXE",
+  "clue": "Vive na água, tem barbatanas"
+ },
+ {
+  "answer": "PIPA",
+  "clue": "Papagaio de papel"
+ },
+ {
+  "answer": "PRAIA",
+  "clue": "Areia, mar e guarda-sol"
+ },
+ {
+  "answer": "PORTA",
+  "clue": "Tem maçaneta e fechadura"
+ },
+ {
+  "answer": "RADIO",
+  "clue": "Aparelho que transmite programas"
+ },
+ {
+  "answer": "RIO",
+  "clue": "Curso d’água, como o Tietê"
+ },
+ {
+  "answer": "ROSA",
+  "clue": "Flor de espinhos"
+ },
+ {
+  "answer": "SAPO",
+  "clue": "Anfíbio que coaxa"
+ },
+ {
+  "answer": "SOL",
+  "clue": "Nossa estrela"
+ },
+ {
+  "answer": "TEMPO",
+  "clue": "Relógio o mede"
+ },
+ {
+  "answer": "TERRA",
+  "clue": "Planeta onde vivemos"
+ },
+ {
+  "answer": "TIGRE",
+  "clue": "Felino listrado"
+ },
+ {
+  "answer": "TREM",
+  "clue": "Corre sobre trilhos"
+ },
+ {
+  "answer": "URSO",
+  "clue": "Panda é um"
+ },
+ {
+  "answer": "UVA",
+  "clue": "Fruta do vinho"
+ },
+ {
+  "answer": "VENTO",
+  "clue": "Ar em movimento"
+ },
+ {
+  "answer": "VIDA",
+  "clue": "Existência"
+ },
+ {
+  "answer": "VINHO",
+  "clue": "Bebida da uva fermentada"
+ },
+ {
+  "answer": "ZEBRA",
+  "clue": "Equino listrado da savana"
+ },
+ {
+  "answer": "ARTE",
+  "clue": "Pintura, escultura e música"
+ },
+ {
+  "answer": "AVIAO",
+  "clue": "Invenção de Santos Dumont"
+ },
+ {
+  "answer": "OPERA",
+  "clue": "Teatro cantado, como La Traviata"
+ },
+ {
+  "answer": "SAMBA",
+  "clue": "Ritmo do Carnaval carioca"
+ },
+ {
+  "answer": "PELE",
+  "clue": "Rei do futebol brasileiro"
+ },
+ {
+  "answer": "MACHADO",
+  "clue": "Assis, autor de Dom Casmurro"
+ },
+ {
+  "answer": "CEARA",
+  "clue": "Estado de Fortaleza"
+ },
+ {
+  "answer": "BAHIA",
+  "clue": "Estado de Salvador"
+ },
+ {
+  "answer": "LIMA",
+  "clue": "Capital do Peru"
+ },
+ {
+  "answer": "ROMA",
+  "clue": "Capital da Itália"
+ },
+ {
+  "answer": "NILO",
+  "clue": "Rio do Egito antigo"
+ },
+ {
+  "answer": "ANDES",
+  "clue": "Cordilheira sul-americana"
+ },
+ {
+  "answer": "CAMOES",
+  "clue": "Autor de Os Lusíadas"
+ },
+ {
+  "answer": "MOZART",
+  "clue": "Compositor de A Flauta Mágica"
+ },
+ {
+  "answer": "PICASSO",
+  "clue": "Pintor de Guernica"
+ },
+ {
+  "answer": "OURO",
+  "clue": "Medalha do campeão"
+ },
+ {
+  "answer": "PRATA",
+  "clue": "Medalha do vice"
+ },
+ {
+  "answer": "ONDE",
+  "clue": "Advérbio de lugar"
+ },
+ {
+  "answer": "MAS",
+  "clue": "Conjunção adversativa"
+ },
+ {
+  "answer": "ANEL",
+  "clue": "Joia do dedo"
+ },
+ {
+  "answer": "SINO",
+  "clue": "Badala na torre"
+ },
+ {
+  "answer": "TELA",
+  "clue": "Cinema ou pintura"
+ },
+ {
+  "answer": "VELA",
+  "clue": "Ilumina o bolo de aniversário"
+ },
+ {
+  "answer": "RISO",
+  "clue": "Gargalhada leve"
+ },
+ {
+  "answer": "NINHO",
+  "clue": "Casa do passarinho"
+ },
+ {
+  "answer": "PENA",
+  "clue": "Enfeita a ave; dó"
+ },
+ {
+  "answer": "ASA",
+  "clue": "Permite à ave voar"
+ },
+ {
+  "answer": "IATE",
+  "clue": "Barco de luxo"
+ },
+ {
+  "answer": "OSSO",
+  "clue": "Cachorro o enterra"
+ },
+ {
+  "answer": "CINEMA",
+  "clue": "Sala de filmes e pipoca"
+ },
+ {
+  "answer": "MAPA",
+  "clue": "Guia o viajante"
+ },
+ {
+  "answer": "RELOGIO",
+  "clue": "Marca horas"
+ }
+]
