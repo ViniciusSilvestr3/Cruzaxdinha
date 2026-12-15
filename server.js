@@ -1,4 +1,5 @@
 import express from 'express';
+import fs from 'node:fs';
 import http from 'node:http';
 import crypto from 'node:crypto';
 import path from 'node:path';
@@ -15,6 +16,15 @@ const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'cruzadas.db
 const MAX_ROOMS = +process.env.MAX_ROOMS || 500;
 
 export const db = openDb(DB_PATH);
+
+// Se o banco estiver vazio, carrega as palavras iniciais automaticamente.
+try {
+  if (stats(db).approved === 0) {
+    const seed = JSON.parse(fs.readFileSync(path.join(__dirname, 'data', 'seed-words.json'), 'utf-8'));
+    const r = insertWords(db, seed, 'approved');
+    console.log(`Banco vazio: carreguei ${r.inserted} palavras iniciais.`);
+  }
+} catch (e) { console.warn('Não consegui carregar as palavras iniciais:', e.message); }
 export const rooms = new Rooms(db);
 setInterval(() => rooms.cleanup(), 3600 * 1000).unref();
 
