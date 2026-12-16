@@ -1346,5 +1346,957 @@
  {
   "answer": "USO",
   "clue": "Ato de se servir de algo"
+ },
+ {
+  "answer": "ETICA",
+  "clue": "Ramo da filosofia que estuda a moral"
+ },
+ {
+  "answer": "LOGICA",
+  "clue": "Estudo do raciocínio correto"
+ },
+ {
+  "answer": "ESTOICO",
+  "clue": "Seguidor de Zenão, impassível diante da dor"
+ },
+ {
+  "answer": "CINICO",
+  "clue": "Discípulo de Diógenes, o do tonel"
+ },
+ {
+  "answer": "PLATAO",
+  "clue": "Autor de A República"
+ },
+ {
+  "answer": "SOCRATES",
+  "clue": "Filósofo que dizia só saber que nada sabia"
+ },
+ {
+  "answer": "KANT",
+  "clue": "Filósofo alemão do imperativo categórico"
+ },
+ {
+  "answer": "AXIOMA",
+  "clue": "Verdade evidente que dispensa demonstração"
+ },
+ {
+  "answer": "DOGMA",
+  "clue": "Verdade imposta sem direito a discussão"
+ },
+ {
+  "answer": "UTOPIA",
+  "clue": "Sociedade ideal, mas inatingível"
+ },
+ {
+  "answer": "DISTOPIA",
+  "clue": "Futuro sombrio, como o do livro 1984"
+ },
+ {
+  "answer": "SOFISMA",
+  "clue": "Raciocínio enganoso com cara de verdade"
+ },
+ {
+  "answer": "DIALETO",
+  "clue": "Variedade regional de uma língua"
+ },
+ {
+  "answer": "SINTAXE",
+  "clue": "Parte da gramática que organiza as frases"
+ },
+ {
+  "answer": "FONEMA",
+  "clue": "Menor unidade sonora de uma língua"
+ },
+ {
+  "answer": "VERBO",
+  "clue": "Palavra que indica ação, estado ou fenômeno"
+ },
+ {
+  "answer": "ADJETIVO",
+  "clue": "Palavra que qualifica o substantivo"
+ },
+ {
+  "answer": "ADVERBIO",
+  "clue": "Palavra que modifica verbo ou adjetivo"
+ },
+ {
+  "answer": "PREFIXO",
+  "clue": "Elemento colocado antes da raiz da palavra"
+ },
+ {
+  "answer": "SUFIXO",
+  "clue": "Elemento colocado no fim da palavra"
+ },
+ {
+  "answer": "CRASE",
+  "clue": "Fusão da preposição a com o artigo a"
+ },
+ {
+  "answer": "TILDE",
+  "clue": "Sinal gráfico sobre o a de maçã"
+ },
+ {
+  "answer": "CEDILHA",
+  "clue": "Sinal que dá som de s ao c"
+ },
+ {
+  "answer": "HIFEN",
+  "clue": "Traço que une palavras compostas"
+ },
+ {
+  "answer": "SONETO",
+  "clue": "Poema de 14 versos"
+ },
+ {
+  "answer": "ELEGIA",
+  "clue": "Poema de lamento"
+ },
+ {
+  "answer": "EPOPEIA",
+  "clue": "Poema longo sobre feitos heroicos"
+ },
+ {
+  "answer": "FABULA",
+  "clue": "Narrativa com animais e uma moral"
+ },
+ {
+  "answer": "CRONICA",
+  "clue": "Texto curto sobre o cotidiano, de jornal"
+ },
+ {
+  "answer": "ROMANCE",
+  "clue": "Narrativa longa em prosa"
+ },
+ {
+  "answer": "NOVELA",
+  "clue": "Folhetim da TV; narrativa menor que o romance"
+ },
+ {
+  "answer": "PROSA",
+  "clue": "Texto escrito sem versos"
+ },
+ {
+  "answer": "VERSO",
+  "clue": "Linha de um poema"
+ },
+ {
+  "answer": "ESTROFE",
+  "clue": "Grupo de versos de um poema"
+ },
+ {
+  "answer": "RIMA",
+  "clue": "Semelhança de sons no fim dos versos"
+ },
+ {
+  "answer": "METRICA",
+  "clue": "Medida dos versos de um poema"
+ },
+ {
+  "answer": "FEUDO",
+  "clue": "Terra do senhor na Idade Média"
+ },
+ {
+  "answer": "VASSALO",
+  "clue": "Súdito de um senhor feudal"
+ },
+ {
+  "answer": "CRUZADA",
+  "clue": "Expedição medieval para retomar Jerusalém"
+ },
+ {
+  "answer": "REVOLTA",
+  "clue": "Levante contra a autoridade"
+ },
+ {
+  "answer": "GUERRA",
+  "clue": "Conflito armado entre nações"
+ },
+ {
+  "answer": "TRATADO",
+  "clue": "Acordo formal entre países"
+ },
+ {
+  "answer": "DINASTIA",
+  "clue": "Sucessão de reis da mesma família"
+ },
+ {
+  "answer": "PLEBEU",
+  "clue": "Homem do povo na Roma antiga"
+ },
+ {
+  "answer": "SENADO",
+  "clue": "Casa legislativa da Roma antiga"
+ },
+ {
+  "answer": "ESPARTA",
+  "clue": "Cidade grega de guerreiros"
+ },
+ {
+  "answer": "TROIA",
+  "clue": "Cidade do cavalo de madeira"
+ },
+ {
+  "answer": "ODISSEIA",
+  "clue": "Poema de Homero sobre a volta de Ulisses"
+ },
+ {
+  "answer": "ILIADA",
+  "clue": "Poema de Homero sobre a guerra de Troia"
+ },
+ {
+  "answer": "HOMERO",
+  "clue": "Poeta cego da Grécia antiga"
+ },
+ {
+  "answer": "ULISSES",
+  "clue": "Herói que levou dez anos para voltar a Ítaca"
+ },
+ {
+  "answer": "PIRAMIDE",
+  "clue": "Túmulo gigante dos faraós"
+ },
+ {
+  "answer": "PAPIRO",
+  "clue": "Folha de planta usada para escrever no Egito"
+ },
+ {
+  "answer": "BANDEIRA",
+  "clue": "Expedição paulista que desbravou o interior"
+ },
+ {
+  "answer": "QUILOMBO",
+  "clue": "Refúgio de escravizados fugidos, como Palmares"
+ },
+ {
+  "answer": "ZUMBI",
+  "clue": "Líder do Quilombo dos Palmares"
+ },
+ {
+  "answer": "ALFORRIA",
+  "clue": "Liberdade concedida a um escravizado"
+ },
+ {
+  "answer": "SENZALA",
+  "clue": "Alojamento dos escravizados no engenho"
+ },
+ {
+  "answer": "ENGENHO",
+  "clue": "Fazenda de açúcar da época colonial"
+ },
+ {
+  "answer": "GARIMPO",
+  "clue": "Lugar de busca por ouro ou diamantes"
+ },
+ {
+  "answer": "MONARCA",
+  "clue": "Soberano de uma monarquia"
+ },
+ {
+  "answer": "DEODORO",
+  "clue": "Marechal que proclamou a República em 1889"
+ },
+ {
+  "answer": "REGENTE",
+  "clue": "Governa no lugar de um rei ainda menor"
+ },
+ {
+  "answer": "VARGAS",
+  "clue": "Presidente que criou a CLT"
+ },
+ {
+  "answer": "ENTROPIA",
+  "clue": "Medida da desordem de um sistema"
+ },
+ {
+  "answer": "FOTON",
+  "clue": "Partícula de luz"
+ },
+ {
+  "answer": "QUARK",
+  "clue": "Partícula que forma prótons e nêutrons"
+ },
+ {
+  "answer": "ELETRON",
+  "clue": "Partícula negativa que orbita o núcleo"
+ },
+ {
+  "answer": "ISOTOPO",
+  "clue": "Átomo do mesmo elemento com massa diferente"
+ },
+ {
+  "answer": "PLASMA",
+  "clue": "Quarto estado da matéria; parte líquida do sangue"
+ },
+ {
+  "answer": "ACIDO",
+  "clue": "Substância de pH baixo, como o limão"
+ },
+ {
+  "answer": "BASE",
+  "clue": "Oposto do ácido na química"
+ },
+ {
+  "answer": "SOLVENTE",
+  "clue": "Líquido que dissolve outras substâncias"
+ },
+ {
+  "answer": "MINERAL",
+  "clue": "Substância inorgânica natural, como o quartzo"
+ },
+ {
+  "answer": "QUARTZO",
+  "clue": "Cristal comum na areia e em joias"
+ },
+ {
+  "answer": "DIAMANTE",
+  "clue": "Pedra mais dura da natureza"
+ },
+ {
+  "answer": "RUBI",
+  "clue": "Gema vermelha"
+ },
+ {
+  "answer": "SAFIRA",
+  "clue": "Gema azul"
+ },
+ {
+  "answer": "TOPAZIO",
+  "clue": "Gema amarela ou azulada, pedra de novembro"
+ },
+ {
+  "answer": "OPALA",
+  "clue": "Gema de reflexos coloridos"
+ },
+ {
+  "answer": "FOSSIL",
+  "clue": "Resto de ser pré-histórico preservado na rocha"
+ },
+ {
+  "answer": "MAGMA",
+  "clue": "Rocha derretida no interior da Terra"
+ },
+ {
+  "answer": "VULCAO",
+  "clue": "Montanha que expele lava"
+ },
+ {
+  "answer": "SISMO",
+  "clue": "Tremor de terra"
+ },
+ {
+  "answer": "TSUNAMI",
+  "clue": "Onda gigante provocada por terremoto no mar"
+ },
+ {
+  "answer": "ERUPCAO",
+  "clue": "Explosão de um vulcão"
+ },
+ {
+  "answer": "GEADA",
+  "clue": "Orvalho congelado sobre o chão"
+ },
+ {
+  "answer": "NEBLINA",
+  "clue": "Nuvem baixa que dificulta a visão"
+ },
+ {
+  "answer": "TROVAO",
+  "clue": "Estrondo que vem depois do raio"
+ },
+ {
+  "answer": "FURACAO",
+  "clue": "Tempestade tropical de ventos violentos"
+ },
+ {
+  "answer": "CICLONE",
+  "clue": "Tempestade de ventos em espiral"
+ },
+ {
+  "answer": "MONCAO",
+  "clue": "Vento sazonal que traz chuva à Ásia"
+ },
+ {
+  "answer": "NEURONIO",
+  "clue": "Célula do sistema nervoso"
+ },
+ {
+  "answer": "CEREBRO",
+  "clue": "Órgão central do pensamento"
+ },
+ {
+  "answer": "CEREBELO",
+  "clue": "Parte do cérebro que coordena o equilíbrio"
+ },
+ {
+  "answer": "PULMAO",
+  "clue": "Órgão da respiração"
+ },
+ {
+  "answer": "FIGADO",
+  "clue": "Maior glândula do corpo humano"
+ },
+ {
+  "answer": "RIM",
+  "clue": "Órgão que filtra o sangue"
+ },
+ {
+  "answer": "MUSCULO",
+  "clue": "Tecido que se contrai para mover o corpo"
+ },
+ {
+  "answer": "ARTERIA",
+  "clue": "Vaso que leva sangue do coração ao corpo"
+ },
+ {
+  "answer": "HEMACIA",
+  "clue": "Glóbulo vermelho do sangue"
+ },
+ {
+  "answer": "ENZIMA",
+  "clue": "Proteína que acelera reações químicas"
+ },
+ {
+  "answer": "PROTEINA",
+  "clue": "Nutriente de carnes, ovos e feijão"
+ },
+ {
+  "answer": "VITAMINA",
+  "clue": "Nutriente como C, D ou B12"
+ },
+ {
+  "answer": "HORMONIO",
+  "clue": "Mensageiro químico do corpo"
+ },
+ {
+  "answer": "BACTERIA",
+  "clue": "Micro-organismo de uma só célula, sem núcleo"
+ },
+ {
+  "answer": "VIRUS",
+  "clue": "Agente que só se multiplica dentro de células"
+ },
+ {
+  "answer": "FUNGO",
+  "clue": "Ser como o cogumelo e o bolor"
+ },
+ {
+  "answer": "ALGA",
+  "clue": "Vegetal aquático simples"
+ },
+ {
+  "answer": "MUSGO",
+  "clue": "Planta pequena que forra pedras úmidas"
+ },
+ {
+  "answer": "ORQUIDEA",
+  "clue": "Flor exótica de formas delicadas"
+ },
+ {
+  "answer": "CACTO",
+  "clue": "Planta espinhosa do deserto"
+ },
+ {
+  "answer": "BAMBU",
+  "clue": "Gramínea gigante preferida pelos pandas"
+ },
+ {
+  "answer": "PALMEIRA",
+  "clue": "Árvore do coco e do dendê"
+ },
+ {
+  "answer": "IPE",
+  "clue": "Árvore de flores amarelas, símbolo do Brasil"
+ },
+ {
+  "answer": "PINHAO",
+  "clue": "Semente da araucária, comida no inverno"
+ },
+ {
+  "answer": "SOFTWARE",
+  "clue": "Parte lógica do computador"
+ },
+ {
+  "answer": "HARDWARE",
+  "clue": "Parte física do computador"
+ },
+ {
+  "answer": "PIXEL",
+  "clue": "Ponto da imagem na tela"
+ },
+ {
+  "answer": "CODIGO",
+  "clue": "Conjunto de instruções de um programa"
+ },
+ {
+  "answer": "SENHA",
+  "clue": "Chave secreta de acesso"
+ },
+ {
+  "answer": "REDE",
+  "clue": "Conjunto de computadores conectados"
+ },
+ {
+  "answer": "ARQUIVO",
+  "clue": "Documento guardado no computador"
+ },
+ {
+  "answer": "BINARIO",
+  "clue": "Sistema numérico de zeros e uns"
+ },
+ {
+  "answer": "DRONE",
+  "clue": "Aeronave sem piloto a bordo"
+ },
+ {
+  "answer": "ROBO",
+  "clue": "Máquina programada para tarefas"
+ },
+ {
+  "answer": "CHIP",
+  "clue": "Circuito minúsculo de silício"
+ },
+ {
+  "answer": "TECLADO",
+  "clue": "Periférico cheio de teclas"
+ },
+ {
+  "answer": "MONITOR",
+  "clue": "Tela do computador"
+ },
+ {
+  "answer": "INFLACAO",
+  "clue": "Alta geral dos preços"
+ },
+ {
+  "answer": "JUROS",
+  "clue": "Preço do dinheiro emprestado"
+ },
+ {
+  "answer": "SALARIO",
+  "clue": "Pagamento mensal do trabalhador"
+ },
+ {
+  "answer": "IMPOSTO",
+  "clue": "Tributo pago ao governo"
+ },
+ {
+  "answer": "LUCRO",
+  "clue": "Ganho depois de descontadas as despesas"
+ },
+ {
+  "answer": "DIVIDA",
+  "clue": "Valor que se deve a alguém"
+ },
+ {
+  "answer": "ACAO",
+  "clue": "Papel negociado na bolsa de valores"
+ },
+ {
+  "answer": "MERCADO",
+  "clue": "Local ou sistema de compra e venda"
+ },
+ {
+  "answer": "COMERCIO",
+  "clue": "Troca de mercadorias por dinheiro"
+ },
+ {
+  "answer": "ESCAMBO",
+  "clue": "Troca direta de mercadorias, sem dinheiro"
+ },
+ {
+  "answer": "SENADOR",
+  "clue": "Parlamentar com mandato de oito anos"
+ },
+ {
+  "answer": "DEPUTADO",
+  "clue": "Parlamentar eleito para a Câmara"
+ },
+ {
+  "answer": "VEREADOR",
+  "clue": "Legislador do município"
+ },
+ {
+  "answer": "PREFEITO",
+  "clue": "Chefe do Executivo municipal"
+ },
+ {
+  "answer": "JUIZ",
+  "clue": "Autoridade que dá a sentença"
+ },
+ {
+  "answer": "LEI",
+  "clue": "Norma aprovada pelo Legislativo"
+ },
+ {
+  "answer": "VOTO",
+  "clue": "Escolha feita na urna"
+ },
+ {
+  "answer": "URNA",
+  "clue": "Caixa eletrônica das eleições"
+ },
+ {
+  "answer": "SENTENCA",
+  "clue": "Decisão final de um juiz"
+ },
+ {
+  "answer": "PROCESSO",
+  "clue": "Conjunto de atos de uma ação judicial"
+ },
+ {
+  "answer": "FIANCA",
+  "clue": "Garantia para responder em liberdade"
+ },
+ {
+  "answer": "BARROCO",
+  "clue": "Estilo exuberante do século XVII"
+ },
+ {
+  "answer": "GOTICO",
+  "clue": "Estilo medieval das catedrais pontiagudas"
+ },
+ {
+  "answer": "CUBISMO",
+  "clue": "Movimento de Picasso e Braque"
+ },
+ {
+  "answer": "AQUARELA",
+  "clue": "Pintura com tinta diluída em água"
+ },
+ {
+  "answer": "AFRESCO",
+  "clue": "Pintura feita na parede ainda úmida"
+ },
+ {
+  "answer": "MOSAICO",
+  "clue": "Arte de compor imagens com pequenas peças"
+ },
+ {
+  "answer": "GRAFITE",
+  "clue": "Arte de rua; mina do lápis"
+ },
+ {
+  "answer": "CANTATA",
+  "clue": "Composição vocal com orquestra, como as de Bach"
+ },
+ {
+  "answer": "SINFONIA",
+  "clue": "Obra extensa para orquestra"
+ },
+ {
+  "answer": "MAESTRO",
+  "clue": "Regente da orquestra"
+ },
+ {
+  "answer": "RITMO",
+  "clue": "Cadência da música"
+ },
+ {
+  "answer": "COMPASSO",
+  "clue": "Divisão de tempo na partitura; instrumento de círculos"
+ },
+ {
+  "answer": "SOLFEJO",
+  "clue": "Canto das notas dó, ré, mi"
+ },
+ {
+  "answer": "ACORDE",
+  "clue": "Notas tocadas ao mesmo tempo"
+ },
+ {
+  "answer": "BEMOL",
+  "clue": "Sinal que abaixa a nota em meio tom"
+ },
+ {
+  "answer": "RISOTO",
+  "clue": "Arroz cremoso italiano"
+ },
+ {
+  "answer": "PAELLA",
+  "clue": "Arroz espanhol com frutos do mar"
+ },
+ {
+  "answer": "FONDUE",
+  "clue": "Queijo derretido para mergulhar o pão"
+ },
+ {
+  "answer": "CREPE",
+  "clue": "Panqueca fina francesa"
+ },
+ {
+  "answer": "TEMPURA",
+  "clue": "Fritura leve japonesa"
+ },
+ {
+  "answer": "NHOQUE",
+  "clue": "Massa de batata italiana"
+ },
+ {
+  "answer": "LASANHA",
+  "clue": "Camadas de massa, molho e queijo"
+ },
+ {
+  "answer": "MOQUECA",
+  "clue": "Ensopado de peixe capixaba ou baiano"
+ },
+ {
+  "answer": "VATAPA",
+  "clue": "Creme baiano de pão, camarão e dendê"
+ },
+ {
+  "answer": "BAIAO",
+  "clue": "Ritmo nordestino; \"__ de dois\" leva arroz e feijão"
+ },
+ {
+  "answer": "TUTU",
+  "clue": "Feijão engrossado com farinha, prato mineiro"
+ },
+ {
+  "answer": "PACOCA",
+  "clue": "Doce de amendoim esfarelado"
+ },
+ {
+  "answer": "BEIJU",
+  "clue": "Panqueca de tapioca"
+ },
+ {
+  "answer": "CUSCUZ",
+  "clue": "Massa de milho cozida no vapor"
+ },
+ {
+  "answer": "QUINDIM",
+  "clue": "Doce amarelo de gema e coco"
+ },
+ {
+  "answer": "BASQUETE",
+  "clue": "Esporte de cesta e quadra"
+ },
+ {
+  "answer": "VOLEI",
+  "clue": "Esporte de rede e bola leve"
+ },
+ {
+  "answer": "HANDEBOL",
+  "clue": "Esporte de mãos e gol, jogado em quadra"
+ },
+ {
+  "answer": "ESGRIMA",
+  "clue": "Esporte de floretes e espadas"
+ },
+ {
+  "answer": "PODIO",
+  "clue": "Lugar dos três primeiros colocados"
+ },
+ {
+  "answer": "TROFEU",
+  "clue": "Prêmio entregue ao campeão"
+ },
+ {
+  "answer": "ARBITRO",
+  "clue": "Quem apita a partida"
+ },
+ {
+  "answer": "PENALTI",
+  "clue": "Cobrança direta da marca da cal"
+ },
+ {
+  "answer": "DRIBLE",
+  "clue": "Truque para passar pelo marcador"
+ },
+ {
+  "answer": "ZAGUEIRO",
+  "clue": "Defensor da área no futebol"
+ },
+ {
+  "answer": "GOLEIRO",
+  "clue": "Camisa 1 que protege a meta"
+ },
+ {
+  "answer": "ESTUARIO",
+  "clue": "Foz de rio larga, em forma de funil"
+ },
+ {
+  "answer": "GEISER",
+  "clue": "Fonte de água quente que jorra do solo"
+ },
+ {
+  "answer": "PLANALTO",
+  "clue": "Terreno elevado e relativamente plano"
+ },
+ {
+  "answer": "PLANICIE",
+  "clue": "Terreno baixo e plano"
+ },
+ {
+  "answer": "ESCARPA",
+  "clue": "Encosta íngreme de um planalto"
+ },
+ {
+  "answer": "AFLUENTE",
+  "clue": "Rio que deságua em outro maior"
+ },
+ {
+  "answer": "NASCENTE",
+  "clue": "Local onde brota um rio"
+ },
+ {
+  "answer": "LAGOA",
+  "clue": "Água parada menor que um lago"
+ },
+ {
+  "answer": "ENSEADA",
+  "clue": "Pequena baía abrigada"
+ },
+ {
+  "answer": "BAIA",
+  "clue": "Reentrância do mar na costa"
+ },
+ {
+  "answer": "CABO",
+  "clue": "Ponta de terra que avança sobre o mar"
+ },
+ {
+  "answer": "ISTMO",
+  "clue": "Faixa de terra que liga duas porções maiores"
+ },
+ {
+  "answer": "ESTREITO",
+  "clue": "Passagem de mar entre duas terras"
+ },
+ {
+  "answer": "CONCEBER",
+  "clue": "Gerar em pensamento ou no ventre"
+ },
+ {
+  "answer": "ABOLIR",
+  "clue": "Pôr fim oficialmente a uma prática"
+ },
+ {
+  "answer": "OSTENTAR",
+  "clue": "Exibir com vaidade"
+ },
+ {
+  "answer": "AUDACIA",
+  "clue": "Ousadia diante do perigo"
+ },
+ {
+  "answer": "HUMILDE",
+  "clue": "Sem orgulho, modesto"
+ },
+ {
+  "answer": "ALTIVO",
+  "clue": "Orgulhoso e imponente"
+ },
+ {
+  "answer": "PRUDENTE",
+  "clue": "Cauteloso, que pensa antes de agir"
+ },
+ {
+  "answer": "ZELOSO",
+  "clue": "Cuidadoso e dedicado"
+ },
+ {
+  "answer": "SABIO",
+  "clue": "Pessoa de grande conhecimento"
+ },
+ {
+  "answer": "IGNARO",
+  "clue": "Que nada sabe"
+ },
+ {
+  "answer": "LACONICO",
+  "clue": "Que fala em poucas palavras"
+ },
+ {
+  "answer": "VERBOSO",
+  "clue": "Que usa palavras em excesso"
+ },
+ {
+  "answer": "EUFORIA",
+  "clue": "Alegria intensa"
+ },
+ {
+  "answer": "ANGUSTIA",
+  "clue": "Aflição profunda"
+ },
+ {
+  "answer": "DELICADO",
+  "clue": "Fino, suave, que quebra fácil"
+ },
+ {
+  "answer": "RUSTICO",
+  "clue": "Simples e sem refinamento, como o campo"
+ },
+ {
+  "answer": "AMO",
+  "clue": "Dono, senhor de criados"
+ },
+ {
+  "answer": "AVE",
+  "clue": "Animal de penas"
+ },
+ {
+  "answer": "ELA",
+  "clue": "Pronome da terceira pessoa do feminino"
+ },
+ {
+  "answer": "OBRA",
+  "clue": "Trabalho artístico ou de construção"
+ },
+ {
+  "answer": "LAR",
+  "clue": "Casa, ambiente da família"
+ },
+ {
+  "answer": "RUA",
+  "clue": "Via urbana"
+ },
+ {
+  "answer": "REI",
+  "clue": "Monarca que usa coroa"
+ },
+ {
+  "answer": "CAL",
+  "clue": "Pó branco usado para pintar paredes"
+ },
+ {
+  "answer": "AZUL",
+  "clue": "Cor do céu limpo"
+ },
+ {
+  "answer": "ROXO",
+  "clue": "Cor da uva e do açaí"
+ },
+ {
+  "answer": "VERDE",
+  "clue": "Cor da esperança"
+ },
+ {
+  "answer": "LILAS",
+  "clue": "Cor entre o rosa e o roxo"
+ },
+ {
+  "answer": "ANIL",
+  "clue": "Azul-escuro, entre o azul e o violeta"
+ },
+ {
+  "answer": "NOZ",
+  "clue": "Fruto seco de casca dura"
+ },
+ {
+  "answer": "FIGO",
+  "clue": "Fruta roxa de casca macia, fresca ou seca"
+ },
+ {
+  "answer": "KIWI",
+  "clue": "Fruta peluda por fora e verde por dentro"
+ },
+ {
+  "answer": "PERA",
+  "clue": "Fruta em forma de sino"
+ },
+ {
+  "answer": "MACA",
+  "clue": "Fruta famosa pela queda sobre Newton"
  }
 ]

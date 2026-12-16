@@ -9,7 +9,7 @@ server.js           → servidor HTTP + WebSocket + API de palavras
 lib/generator.js    → gera a grade (10×8) a partir do banco
 lib/rooms.js        → regras do jogo, no servidor (o cliente nunca recebe as respostas)
 lib/words.js        → banco SQLite e validação das palavras
-data/seed-words.json→ 337 palavras iniciais
+data/seed-words.json→ 575 palavras iniciais
 ```
 
 ## Rodar no seu computador
@@ -22,17 +22,19 @@ npm start                   # http://localhost:3000
 npm test                    # teste de ponta a ponta (API + sala + partida completa)
 ```
 
-Na primeira vez, com o banco vazio, o servidor carrega sozinho as 337 palavras iniciais (`data/seed-words.json`).
+Na primeira vez, com o banco vazio, o servidor carrega sozinho as 575 palavras iniciais (`data/seed-words.json`).
 
 Abra duas abas, crie uma sala numa e entre pelo código (ou pelo link do botão **Convidar**) na outra.
 
 **Dois modos** (escolhidos ao criar a sala):
 - **Dupla:** 2 jogadores, tabuleiro 10×8 (cerca de 9 palavras).
-- **Turma:** de 2 a 4 jogadores, tabuleiro maior 13×9 (cerca de 15 palavras). Pode começar com 2 e entrar mais gente com o código. Cada jogador ganha um bichinho: gato, cachorro, coelho ou urso.
+- **Turma:** de 2 a 4 jogadores, tabuleiro maior 13×9 (cerca de 13 palavras, mais longas). Pode começar com 2 e entrar mais gente com o código. Cada jogador ganha um bichinho: gato, cachorro, coelho ou urso.
 
 **Estrelas ⭐:** 10 por letra certa, +50 por palavra completa, bônus de sequência para turnos sem erro e **+30 de "mão limpa"** quando o jogador gasta toda a mão (3 letras ou mais, todas certas) no mesmo turno. No fim da cruzada aparece o ranking de quem coletou mais estrelas (com medalhas e empate). **A cada rodada nova, todas as estrelas e a sequência voltam a zero**, para ninguém começar com vantagem.
 
 Cada palavra completada dispara uma comemoração: som de fanfarra com aplausos, letras douradas ondulando, faixa com a palavra e o nome de quem fechou, confete e flash de luz. As estrelas da equipe são somadas, e cada jogador vê também a própria contagem.
+
+**Tempo por turno:** cada jogador tem **1 min 30 s** por turno (o servidor controla o relógio, então não dá para burlar). Se o tempo acabar, a vez passa sozinha, as letras ainda não confirmadas voltam para a mão e a sequência de acertos zera. Quem estoura o tempo 2 vezes seguidas fica marcado como ausente (💤) e passa a ter só 20 s por turno até voltar a jogar. Com um jogador só na sala o relógio não corre. Dá para mudar com `TURN_SECONDS` e `AFK_SECONDS`.
 
 Quando a cruzada fecha, aparece a tela de fim com **Jogar de novo** (gera outro tabuleiro na mesma sala, com as estrelas zeradas, e evita repetir as palavras do anterior quando o banco é grande o bastante) e **Sair da sala** (libera a vaga; sala vazia é apagada).
 
@@ -71,7 +73,7 @@ O servidor precisa de um **disco persistente** para o arquivo SQLite (senão o b
 
 - **Render / Railway / Fly.io:** crie um *Web Service* a partir deste repositório (Dockerfile incluso), monte um disco em `/data` e defina `API_KEY`, `DB_PATH=/data/cruzadas.db`. A porta vem da variável `PORT`.
 - **VPS própria:** `docker build -t cruzaxdinha . && docker run -d -p 80:3000 -v cruzaxdinha-data:/data -e API_KEY=... cruzaxdinha`.
-- Depois do deploy, as 337 palavras iniciais entram sozinhas. Para acrescentar mais, rode o `feed.js` apontando para o endereço novo.
+- Depois do deploy, as 575 palavras iniciais entram sozinhas. Para acrescentar mais, rode o `feed.js` apontando para o endereço novo.
 
 Use sempre HTTPS (as hospedagens acima já entregam). O jogo usa `wss://` automaticamente.
 
@@ -80,7 +82,7 @@ Use sempre HTTPS (as hospedagens acima já entregam). O jogo usa `wss://` automa
 - Só a rota de palavras exige chave. **Não** coloque a `API_KEY` no navegador.
 - Quem joga se identifica por um código aleatório guardado no navegador (sem senha). Serve para reconectar na mesma sala, não é uma conta.
 - Há limite de mensagens por segundo, de tamanho e de salas (`MAX_ROOMS`). Salas paradas há 7 dias são apagadas.
-- Cada sala aceita 2 jogadores (Dupla) ou 4 (Turma); quem entra depois só assiste. Criar uma sala Turma leva cerca de 1 segundo, porque o servidor monta a grade na hora.
+- Cada sala aceita 2 jogadores (Dupla) ou 4 (Turma); quem entra depois só assiste. Criar uma sala Turma leva cerca de 1 a 2 segundos, porque o servidor monta a grade na hora.
 - O apelido é visível para quem estiver na sala.
 
 ## Ideias para depois

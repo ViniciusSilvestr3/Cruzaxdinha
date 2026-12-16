@@ -9,6 +9,7 @@ import { WebSocket } from 'ws';
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cz-'));
 process.env.DB_PATH = path.join(tmp, 't.db');
 process.env.API_KEY = 'segredo-de-teste';
+process.env.TURN_SECONDS = '2'; process.env.AFK_SECONDS = '1'; // turnos curtos só no teste
 const { server, rooms } = await import('../server.js');
 await new Promise((r) => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -136,6 +137,36 @@ assert.equal(rooms.get(code), null, 'sala vazia é removida');
   a2.send({ t: 'mul', idxs: [0] }); await wait(); assert.ok(a2.errors[0]?.includes('saco está vazio'), 'saco vazio deve explicar: ' + a2.errors[0]);
   // selecionar só letras já colocadas no tabuleiro: explica também
   console.log(`troca de letras: ${okSwaps}/8 turnos OK, uma por turno, para os dois jogadores`);
+}
+// --- limite de tempo por turno ---
+{
+  const l1 = client('Lenta'), l2 = client('Rapida'); await Promise.all([l1.open, l2.open]);
+  l1.send({ t: 'create', name: 'Lenta', token: l1.token }); await l1.next();
+  const tc = l1.puz.code, tr = rooms.get(tc);
+  assert.equal(tr.deadline, null, 'sozinho na sala o relógio não corre');
+  l2.send({ t: 'join', code: tc, name: 'Rapida', token: l2.token }); await l2.next();
+  assert.ok(tr.deadline && tr.deadline - Date.now() <= 2100 && tr.deadline - Date.now() > 1500, 'turno começa com o tempo cheio');
+  await wait(); await wait();
+  assert.ok(l1.state.deadline && l1.state.now, 'cliente recebe prazo e hora do servidor');
+  const first = tr.active(), firstCl = first.name === 'Lenta' ? l1 : l2, secondCl = firstCl === l1 ? l2 : l1;
+  const cell = Object.keys(tr.sol)[0];
+  firstCl.send({ t: 'pend', pend: { [cell]: 0 } }); await wait();
+  assert.equal(Object.keys(first.pend).length, 1);
+  await new Promise((r) => setTimeout(r, 3200));
+  assert.notEqual(tr.active(), first, 'tempo esgotado passa a vez');
+  assert.equal(tr.ev.timeout, true); assert.equal(tr.ev.by, first.id);
+  assert.equal(Object.keys(first.pend).length, 0, 'letras não confirmadas voltam para a mão');
+  assert.equal(first.misses, 1); assert.equal(tr.streak, 0);
+  assert.equal(firstCl.state.ev.timeout, true, 'o cliente é avisado do tempo esgotado');
+  // ausência: depois de 2 turnos estourados o turno do jogador fica curto
+  first.misses = 2;
+  for (let i = 0; i < 80 && tr.active() !== first; i++) await new Promise((r) => setTimeout(r, 50)); // espera a vez voltar
+  assert.equal(tr.active(), first, 'volta a vez do primeiro');
+  assert.ok(tr.deadline - Date.now() <= 1100, 'turno do ausente é curto');
+  assert.equal(firstCl.state.order.find((p) => p.id === first.id).idle, true);
+  firstCl.send({ t: 'pend', pend: { [cell]: 0 } }); await wait();
+  assert.equal(first.misses, 0, 'agir tira o jogador do estado ausente');
+  console.log('tempo por turno: estoura → passa a vez, letras voltam, ausente tem turno curto');
 }
 // --- modo Turma: 4 jogadores, tabuleiro maior ---
 const names = ['Ana', 'Bia', 'Caio', 'Duda', 'Eva'];

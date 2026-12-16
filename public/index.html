@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<title>CruzaXdinha · palavras cruzadas on-line</title>
+<title>CruzaXdinha · palavras cruzadas a dois</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fbeedd">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -96,6 +96,12 @@ h1,.cell,.t,.ghost,.fl,.pill,#turn,button,.card .txt,#score{font-family:"Baloo 2
 .rk .ra svg{width:42px;height:42px;display:block}.rk .md{font-size:22px;min-width:30px;text-align:center}
 .rk .nmx{flex:1;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .stx{font-weight:800;color:var(--accd);font-size:17px}
 @keyframes rkin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+#tmr{max-width:420px;margin:-6px auto 12px;text-align:center;font-weight:800;font-size:14px;color:var(--mut)}
+#tmr .tk{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:4px}
+#tbar{height:100%;width:100%;background:#7fb59a;border-radius:99px;transition:width .25s linear,background .3s}
+#tmr.low #tbar{background:#f0b64a}#tmr.crit #tbar{background:#e8604f}
+#tmr.crit{color:#e8604f;animation:tpulse .6s ease-in-out infinite}
+@keyframes tpulse{50%{transform:scale(1.06)}}
 </style>
 </head>
 <body>
@@ -103,7 +109,7 @@ h1,.cell,.t,.ghost,.fl,.pill,#turn,button,.card .txt,#score{font-family:"Baloo 2
 <div class="wrap">
 <div id="lobby">
  <h1 class="logo" aria-label="CruzaXdinha"><span>Cruza</span><svg class="lx" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)"><rect x="26" y="4" width="12" height="56" rx="6" fill="#e8845f" stroke="#5a4032" stroke-width="2.5"/></g><g transform="rotate(-45 32 32)"><rect x="26" y="4" width="12" height="56" rx="6" fill="#7fb59a" stroke="#5a4032" stroke-width="2.5"/></g><circle cx="32" cy="32" r="6.5" fill="#fffaf2" stroke="#5a4032" stroke-width="2.5"/></svg><span>dinha</span></h1>
- <div class="sub">palavras cruzadas multiplayer!</div>
+ <div class="sub">palavras cruzadas a dois, sem pressa</div>
  <div class="card2">
   <label for="nm">Seu apelido</label>
   <input type="text" id="nm" maxlength="14" placeholder="como você quer ser chamado?" autocomplete="off">
@@ -112,13 +118,14 @@ h1,.cell,.t,.ghost,.fl,.pill,#turn,button,.card .txt,#score{font-family:"Baloo 2
   <div class="or">ou entre com o código de um amigo</div>
   <div class="row"><input type="text" id="code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters"><button id="join">Entrar</button></div>
   <div id="err"></div>
-  <div class="hint">Seu apelido fica visível para quem estiver na sala. Para convidar alguém, use o botão Convidar dentro da sala e mande o link.</div>
+  <div class="hint">Seu apelido fica visível para quem estiver na sala. Para convidar alguém, use o botão Convidar dentro da sala e mande o link. Cada jogador tem 1 min 30 s por turno.</div>
  </div>
 </div>
 <div id="game" hidden>
  <div id="top"><span class="pill">Sala <b id="rc"></b></span><span class="pill">⭐ <span id="score">0</span><span id="streak"></span></span><button class="sm" id="inv">🔗 Convidar</button><button class="sm" id="mute">🔊</button></div>
  <div class="sub"><span id="st">conectando…</span></div>
  <div id="pl"></div><div id="turn"></div>
+ <div id="tmr" style="display:none"><span id="ttxt"></span><div class="tk"><div id="tbar"></div></div></div>
  <div id="boardw"><div id="grid"></div></div>
  <div id="cb">Toque numa casa para ver a dica aqui.</div>
  <div id="rack"></div>
@@ -149,6 +156,9 @@ const sfx={tap:()=>tone(mf(84),0,.05,'triangle',.07),place:()=>tone(mf(72),0,.09
   if(n>1)[72,76,79,84,88,91].forEach((m,i)=>tone(mf(m),.95+i*.08,.5,'triangle',.1))},
  turn:()=>{tone(mf(84),0,.6,'sine',.09);tone(mf(91),.14,.6,'sine',.07)},
  reveal:()=>{[72,76,79,84].forEach((m,i)=>tone(mf(m),i*.12,.5,'triangle',.11));[91,96].forEach((m,i)=>tone(mf(m),.5+i*.1,.5,'sine',.06))},
+ tick:()=>tone(mf(96),0,.05,'square',.04),
+ warn:()=>{tone(mf(79),0,.25,'sine',.1);tone(mf(79),.3,.25,'sine',.1)},
+ timeout:()=>[72,67,62,55].forEach((m,i)=>tone(mf(m),i*.13,.35,'triangle',.12)),
  swap:()=>tone(mf(60),0,.16,'sawtooth',.035,mf(88)),
  win:()=>{[72,74,76,79,84,79,84,88,91,96].forEach((m,i)=>tone(mf(m),i*.11,.5,'triangle',.12));[60,67,72].forEach(m=>tone(mf(m),1.1,1.4,'sine',.1));noise(1.1,1.6,3000,.14)}};
 function setMute(m){muted=m;try{localStorage.setItem('cz-mute',m?'1':'0')}catch(e){}$('mute').textContent=m?'🔇':'🔊'}
@@ -223,16 +233,26 @@ function onJoined(m){const again=!!puz&&m.round!==curRound;curRound=m.round||1;m
  buildBoard()}
 function toLobby(){puz=null;st=null;you=null;code='';wantCode='';creating=false;wasWon=false;endShown=false;mulMode=false;$('end').classList.remove('on');$('game').hidden=true;$('lobby').hidden=false;try{history.replaceState(null,'',location.pathname)}catch(e){}try{ws.close()}catch(e){}}
 const myTurn=()=>!!st&&!!you&&st.turn===you;
+let clockOff=0,lastTickSec=-1,warned=false;
+function updateTimer(){const t=$('tmr');if(!st||!st.deadline||st.won||!puz){t.style.display='none';return}
+ const left=Math.max(0,st.deadline-(Date.now()+clockOff)),secs=Math.ceil(left/1000),tot=st.turnMs||90000;
+ t.style.display='';t.className=left<=10000?'crit':left<=30000?'low':'';
+ $('ttxt').textContent='⏱ '+Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0')+(myTurn()?' · sua vez':'');
+ $('tbar').style.width=Math.min(100,left/tot*100)+'%';
+ if(myTurn()){if(left<=10000&&!warned){warned=true;sfx.warn()}if(secs<=5&&secs>0&&secs!==lastTickSec){lastTickSec=secs;sfx.tick()}}}
+setInterval(updateTimer,250);
 function onState(m){
- st=m;pend={...(m.mypend||{})};
+ clockOff=(m.now||Date.now())-Date.now();if(!st||st.turn!==m.turn){warned=false;lastTickSec=-1}
+ st=m;pend={...(m.mypend||{})};updateTimer();
  const e=m.ev;if(e&&e.t!==lastEv){const first=lastEv===0;lastEv=e.t;
-  if(Date.now()-e.t<8000){react={by:((e.w&&e.w.length)||e.hand)?'*':e.by,mood:e.ok>=e.bad&&e.ok>0?'cheer':e.bad>0?'sad':'idle'};setTimeout(()=>{react=null;render()},2600);if(!first||Date.now()-e.t<4000)fx(e)}}
+  if(Date.now()-e.t<8000){react={by:((e.w&&e.w.length)||e.hand)?'*':e.by,mood:e.timeout?'sad':e.ok>=e.bad&&e.ok>0?'cheer':e.bad>0?'sad':'idle'};setTimeout(()=>{react=null;render()},2600);if(!first||Date.now()-e.t<4000)fx(e)}}
  render()}
 function wordCenter(w){const rs=w.cells.map(k=>box[k]&&box[k].d.getBoundingClientRect()).filter(Boolean);if(!rs.length)return null;return{x:rs.reduce((a,r)=>a+r.left+r.width/2,0)/rs.length,y:rs.reduce((a,r)=>a+r.top+r.height/2,0)/rs.length}}
 function celebrate(w,e,j){const c=wordCenter(w)||{x:innerWidth/2,y:innerHeight/2};sfx.word(e.w.length);burstAt(c.x,c.y,46);burstAt(innerWidth/2,innerHeight*.3,20);
  const txt=w.cells.map(k=>(st&&st.board[k])||'').join(''),who=st&&st.order.find(p=>p.id===e.by);
  banner(txt||'PALAVRA!',(who?who.name+' · ':'')+'palavra completa!'+(j==0?' +50':' +50'));flash();vib([25,40,25,40,90])}
 function fx(e){
+ if(e.timeout){sfx.timeout();const who=st&&st.order.find(p=>p.id===e.by);banner('⏰ TEMPO!',(who?who.name:'Alguém')+' perdeu a vez');vib([60,40,60]);return}
  const base=Math.min(e.ok,7)*90,nw=e.w?e.w.length:0;
  if(e.ok>0){sfx.good(Math.min(e.ok,7));vib(15)}
  if(e.bad>0)setTimeout(sfx.bad,e.ok>0?base+300:0);
@@ -333,7 +353,7 @@ function render(){
  const canMul=mt&&!won&&!st.mulUsed&&st.bagLeft>0;
  $('mul').disabled=(!canMul&&!mulMode)||mulBusy;$('mul').textContent=mulBusy?'Trocando…':mulMode?'Confirmar troca ('+mulSel.size+')':(mt&&st.mulUsed?'Troca já usada':mt&&!won&&st.bagLeft<=0?'Saco vazio':'Trocar letras');$('mulx').style.display=mulMode&&!mulBusy?'':'none';
  const pl=$('pl');pl.textContent='';pl.className=(st.max>2||order.length>2)?'many':'';
- order.forEach(p=>{const el2=document.createElement('div');pl.appendChild(el2);card(el2,p,p.name+(p.id===you?' (você)':''),act,won,p.kind)});
+ order.forEach(p=>{const el2=document.createElement('div');pl.appendChild(el2);card(el2,p,p.name+(p.id===you?' (você)':'')+(p.idle?' 💤':''),act,won,p.kind)});
  if(order.length<(st.max||2)){const used=new Set(order.map(p=>p.kind)),k=KINDS.find(x=>!used.has(x))||'cat',el2=document.createElement('div');pl.appendChild(el2);card(el2,null,'',act,won,k)}
  const sc=st.score||0;if(sc!==lastScore){lastScore=sc;$('score').classList.add('bump');setTimeout(()=>$('score').classList.remove('bump'),250)}
  $('score').textContent=sc;$('streak').textContent=(st.streak||0)>1?' · 🔥×'+st.streak:'';
