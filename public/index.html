@@ -103,11 +103,12 @@ h1,.cell,.t,.ghost,.fl,.pill,#turn,button,.card .txt,#score{font-family:"Baloo 2
  <div id="boardw"><div id="grid"></div></div>
  <div id="cb">Toque numa casa para ver a dica aqui.</div>
  <div id="rack"></div>
- <div class="bar"><button id="mul" disabled>Trocar letras</button><button id="mulx" style="display:none">Cancelar</button><button class="p" id="pass" disabled>Passar o turno ✨</button></div>
+ <div class="bar"><button id="mul" disabled>Trocar letras</button><button id="mulx" style="display:none">Cancelar</button><button class="p" id="pass" disabled>Passar o turno ✨</button><button class="p" id="again" style="display:none">Jogar de novo</button><button id="leave" style="display:none">Sair da sala</button></div>
  <div id="msg"></div>
 </div>
 </div>
 <div class="ov" id="pop"><div class="card"><div class="meta" id="pm"></div><div class="txt" id="pt"></div><button id="px">Fechar</button></div></div>
+<div class="ov" id="end"><div class="card"><div class="txt">Cruzada completa! 🎉</div><div class="hint" id="endsc" style="margin:8px 0 4px"></div><button class="p" id="again2">Jogar de novo (novo tabuleiro)</button><button id="leave2">Sair da sala</button><button id="viewb">Ver o tabuleiro</button></div></div>
 <div class="ov" id="shr"><div class="card"><div class="txt" style="font-size:20px">Chame seu amigo 💌</div><div class="hint" style="margin:8px 0">Mande este link. Ele entra direto na sua sala.</div><input type="text" id="lnk" readonly><button class="p" id="cpy">Copiar link</button><button id="sh2">Compartilhar…</button><button id="shx">Fechar</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -159,7 +160,7 @@ function connect(first){
  ws.onopen=()=>{retry=0;send(creating?{t:'create',name:myName,token}:{t:'join',code:wantCode,name:myName,token})};
  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
   if(m.t=='error'){$('err').textContent=m.msg;if(!puz){creating=false;wantCode='';try{ws.close()}catch(e){}}else $('msg').textContent=m.msg}
-  else if(m.t=='joined'){code=m.code;you=m.you;puz=m.puz;creating=false;wantCode=code;buildBoard()}
+  else if(m.t=='joined')onJoined(m);else if(m.t=='left')toLobby()
   else if(m.t=='swapped'){$('msg').textContent=m.n+' letra(s) trocada(s).';sfx.swap()}
   else if(m.t=='state')onState(m)};
  ws.onclose=()=>{if(puz||creating||wantCode){$('st').textContent='reconectando…';setTimeout(()=>connect(false),Math.min(1000*++retry,6000))}}}
@@ -173,7 +174,7 @@ $('shx').onclick=()=>$('shr').classList.remove('on');
 $('cpy').onclick=async()=>{const l=$('lnk');try{await navigator.clipboard.writeText(l.value);$('cpy').textContent='Copiado! ✔'}catch(e){l.select();$('cpy').textContent='Selecione e copie ↑'}};
 $('sh2').onclick=()=>{try{navigator.share({title:'CruzaXdinha',text:'Vem jogar CruzaXdinha comigo! Sala '+code,url:$('lnk').value}).catch(()=>{})}catch(e){}};
 // ---------- tabuleiro ----------
-let box={},sets={},selTile=-1,mulMode=false,mulSel=new Set(),react=null,lastEv=0,noClick=false,drag=null,fk=null,wasWon=false,prevMy=false,lastScore=0,waveSet=new Set(),pend={};
+let box={},sets={},selTile=-1,mulMode=false,mulSel=new Set(),react=null,lastEv=0,noClick=false,drag=null,fk=null,wasWon=false,endShown=false,prevMy=false,lastScore=0,waveSet=new Set(),pend={};
 function wordsAt(k){return puz.words.filter(w=>w.cells.includes(k))}
 function buildBoard(){
  $('lobby').hidden=true;$('game').hidden=false;$('rc').textContent=code;try{location.hash=code.toLowerCase()}catch(e){}
@@ -185,6 +186,10 @@ function buildBoard(){
   const d=document.createElement('div');d.className='cell';const l=document.createElement('b');d.appendChild(l);d.dataset.k=k;d.onclick=()=>clickCell(k);
   d.onpointerdown=e=>{if(myTurn()&&pend[k]!==undefined)dragStart(e,{cell:k},st.rack[pend[k]]||'')};
   box[k]={d,l};g.appendChild(d)}}
+function onJoined(m){const again=!!puz;code=m.code;you=m.you;puz=m.puz;creating=false;wantCode=code;
+ if(again){st=null;wasWon=false;endShown=false;selTile=-1;mulMode=false;mulSel=new Set();pend={};waveSet=new Set();fk=null;lastEv=0;react=null;prevMy=false;$('end').classList.remove('on');$('cb').textContent='Toque numa casa para ver a dica aqui.';$('msg').textContent='Novo tabuleiro! ✨'}
+ buildBoard()}
+function toLobby(){puz=null;st=null;you=null;code='';wantCode='';creating=false;wasWon=false;endShown=false;mulMode=false;$('end').classList.remove('on');$('game').hidden=true;$('lobby').hidden=false;try{history.replaceState(null,'',location.pathname)}catch(e){}try{ws.close()}catch(e){}}
 const myTurn=()=>!!st&&!!you&&st.turn===you;
 function onState(m){
  st=m;pend={...(m.mypend||{})};
@@ -227,6 +232,9 @@ $('mul').onclick=()=>{if(!myTurn())return;
  if(!mulMode){mulMode=true;mulSel=new Set();selTile=-1;render();return}
  const idxs=[...mulSel];mulMode=false;mulSel=new Set();if(idxs.length)send({t:'mul',idxs});render()};
 $('mulx').onclick=()=>{mulMode=false;mulSel=new Set();render()};
+$('again').onclick=$('again2').onclick=()=>send({t:'again'});
+$('leave').onclick=$('leave2').onclick=()=>send({t:'leave'});
+$('viewb').onclick=()=>$('end').classList.remove('on');
 // ---------- dicas: corta o texto grande e mostra (...) ----------
 let fitKey='';
 function fitClues(){const g=$('grid');if(!g||!g.clientWidth)return;const key=g.clientWidth+'|'+g.querySelectorAll('.clue').length;if(key===fitKey)return;fitKey=key;
@@ -258,6 +266,8 @@ function render(){
  const el=$('turn'),me=you!==null;
  el.textContent=won?'Concluído! 🎉':!me?'Sala cheia (você só assiste)':order.length<2?'Aguardando seu amigo (já pode jogar)':mt?'Sua vez! ✨':'Vez do amigo';
  $('pass').disabled=!mt||won;
+ for(const id of ['pass','mul'])$(id).style.display=won?'none':'';
+ $('again').style.display=$('leave').style.display=won?'':'none';
  if(!mt&&mulMode){mulMode=false;mulSel=new Set()}
  const canMul=mt&&!won&&!st.mulUsed&&st.bagLeft>0;
  $('mul').disabled=!canMul&&!mulMode;$('mul').textContent=mulMode?'Confirmar troca ('+mulSel.size+')':(mt&&st.mulUsed?'Troca já usada':'Trocar letras');$('mulx').style.display=mulMode?'':'none';
@@ -266,8 +276,9 @@ function render(){
  else{card($('p0'),order[0],order[0]?order[0].name:'',act,won,'cat');card($('p1'),order[1],order[1]?order[1].name:'',act,won,'dog')}
  const sc=st.score||0;if(sc!==lastScore){lastScore=sc;$('score').classList.add('bump');setTimeout(()=>$('score').classList.remove('bump'),250)}
  $('score').textContent=sc;$('streak').textContent=(st.streak||0)>1?' · 🔥×'+st.streak:'';
- $('st').textContent='ao vivo · saco: '+st.bagLeft;
+ $('st').textContent='ao vivo · rodada '+(st.round||1)+' · saco: '+st.bagLeft;
  if(mt&&!prevMy&&lastEv)sfx.turn();prevMy=mt;
+ if(won&&!endShown){endShown=true;$('endsc').textContent='Pontos da dupla: '+(st.score||0)+' · rodada '+(st.round||1);setTimeout(()=>{if(st&&st.won)$('end').classList.add('on')},1800)}
  if(won&&!wasWon){wasWon=true;sfx.win();burst(60);setTimeout(()=>burst(40),600);vib([30,40,30,40,60])}}
 // ---------- início ----------
 (()=>{try{const s=localStorage.getItem('cz-name');if(s)$('nm').value=s}catch(e){}

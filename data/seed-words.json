@@ -358,5 +358,993 @@
  {
   "answer": "RELOGIO",
   "clue": "Marca horas"
+ },
+ {
+  "answer": "SERTAO",
+  "clue": "Região seca do Nordeste, cenário de Vidas Secas"
+ },
+ {
+  "answer": "PANTANAL",
+  "clue": "Maior planície alagável do planeta, no Centro-Oeste"
+ },
+ {
+  "answer": "CERRADO",
+  "clue": "Savana brasileira de árvores tortas"
+ },
+ {
+  "answer": "CAATINGA",
+  "clue": "Bioma exclusivo do Brasil, de vegetação espinhosa"
+ },
+ {
+  "answer": "AMAZONIA",
+  "clue": "Maior floresta tropical do planeta"
+ },
+ {
+  "answer": "RECIFE",
+  "clue": "Capital pernambucana cortada por rios e pontes"
+ },
+ {
+  "answer": "NATAL",
+  "clue": "Capital potiguar, a \"cidade do Sol\""
+ },
+ {
+  "answer": "BELEM",
+  "clue": "Capital paraense do Círio de Nazaré"
+ },
+ {
+  "answer": "MANAUS",
+  "clue": "Capital amazonense do famoso teatro de ópera"
+ },
+ {
+  "answer": "VITORIA",
+  "clue": "Capital do Espírito Santo"
+ },
+ {
+  "answer": "BRASILIA",
+  "clue": "Capital projetada por Lúcio Costa"
+ },
+ {
+  "answer": "SALVADOR",
+  "clue": "Primeira capital do Brasil colonial"
+ },
+ {
+  "answer": "CURITIBA",
+  "clue": "Capital paranaense, famosa pelo Jardim Botânico"
+ },
+ {
+  "answer": "GOIANIA",
+  "clue": "Capital planejada de Goiás"
+ },
+ {
+  "answer": "MACAPA",
+  "clue": "Capital cortada pela linha do Equador"
+ },
+ {
+  "answer": "BOAVISTA",
+  "clue": "Capital de Roraima"
+ },
+ {
+  "answer": "IGUACU",
+  "clue": "Cataratas na fronteira com a Argentina"
+ },
+ {
+  "answer": "TIETE",
+  "clue": "Rio paulista que corta a capital"
+ },
+ {
+  "answer": "PARANA",
+  "clue": "Estado cuja capital é Curitiba"
+ },
+ {
+  "answer": "ACRE",
+  "clue": "Estado brasileiro de Rio Branco"
+ },
+ {
+  "answer": "GOIAS",
+  "clue": "Estado cuja capital é Goiânia"
+ },
+ {
+  "answer": "MINAS",
+  "clue": "Estado do pão de queijo"
+ },
+ {
+  "answer": "LAGO",
+  "clue": "Grande extensão de água cercada de terra"
+ },
+ {
+  "answer": "ILHA",
+  "clue": "Terra cercada de água por todos os lados"
+ },
+ {
+  "answer": "MORRO",
+  "clue": "Pequena elevação do terreno"
+ },
+ {
+  "answer": "VALE",
+  "clue": "Terreno baixo entre montanhas"
+ },
+ {
+  "answer": "DUNA",
+  "clue": "Monte de areia formado pelo vento"
+ },
+ {
+  "answer": "SERRA",
+  "clue": "Cadeia de montanhas; ferramenta de cortar"
+ },
+ {
+  "answer": "GRUTA",
+  "clue": "Caverna natural"
+ },
+ {
+  "answer": "FOZ",
+  "clue": "Onde o rio encontra o mar"
+ },
+ {
+  "answer": "DELTA",
+  "clue": "Foz em forma de leque; letra grega"
+ },
+ {
+  "answer": "MANGUE",
+  "clue": "Vegetação costeira de águas salobras"
+ },
+ {
+  "answer": "MARE",
+  "clue": "Sobe e desce do nível do oceano"
+ },
+ {
+  "answer": "ONDA",
+  "clue": "Movimento da água que o surfista cavalga"
+ },
+ {
+  "answer": "FIORDE",
+  "clue": "Braço de mar entre montanhas, comum na Noruega"
+ },
+ {
+  "answer": "OASIS",
+  "clue": "Ilha de verde no meio do deserto"
+ },
+ {
+  "answer": "DESERTO",
+  "clue": "Região árida com pouca chuva"
+ },
+ {
+  "answer": "TUNDRA",
+  "clue": "Planície gelada sem árvores do Ártico"
+ },
+ {
+  "answer": "SAVANA",
+  "clue": "Paisagem africana de capim e acácias"
+ },
+ {
+  "answer": "POLO",
+  "clue": "Extremo da Terra; esporte a cavalo"
+ },
+ {
+  "answer": "EQUADOR",
+  "clue": "Linha imaginária que divide a Terra em hemisférios"
+ },
+ {
+  "answer": "TROPICO",
+  "clue": "Linha de Capricórnio ou de Câncer"
+ },
+ {
+  "answer": "ATLAS",
+  "clue": "Livro de mapas; titã que sustenta o céu"
+ },
+ {
+  "answer": "GLOBO",
+  "clue": "Esfera que representa a Terra"
+ },
+ {
+  "answer": "BUSSOLA",
+  "clue": "Instrumento de agulha que aponta o Norte"
+ },
+ {
+  "answer": "ROTA",
+  "clue": "Caminho seguido numa viagem"
+ },
+ {
+  "answer": "CABRAL",
+  "clue": "Navegador que chegou à Bahia em 1500"
+ },
+ {
+  "answer": "PEDRO",
+  "clue": "Nome dos dois imperadores brasileiros"
+ },
+ {
+  "answer": "IMPERIO",
+  "clue": "Regime do Brasil entre 1822 e 1889"
+ },
+ {
+  "answer": "ABOLICAO",
+  "clue": "Fim da escravidão, em 1888"
+ },
+ {
+  "answer": "CARNAVAL",
+  "clue": "Festa dos grandes desfiles de escolas"
+ },
+ {
+  "answer": "FREVO",
+  "clue": "Ritmo pernambucano de passos acrobáticos"
+ },
+ {
+  "answer": "FORRO",
+  "clue": "Baile nordestino de sanfona e zabumba"
+ },
+ {
+  "answer": "CHORO",
+  "clue": "Gênero musical de Pixinguinha"
+ },
+ {
+  "answer": "BOSSA",
+  "clue": "__ Nova, estilo de João Gilberto"
+ },
+ {
+  "answer": "CAPOEIRA",
+  "clue": "Luta-dança de origem afro-brasileira"
+ },
+ {
+  "answer": "ACARAJE",
+  "clue": "Bolinho baiano frito no dendê"
+ },
+ {
+  "answer": "FEIJOADA",
+  "clue": "Prato de feijão preto e carnes, clássico de sábado"
+ },
+ {
+  "answer": "TAPIOCA",
+  "clue": "Goma da mandioca que vira beiju"
+ },
+ {
+  "answer": "PAMONHA",
+  "clue": "Quitute de milho verde envolto em palha"
+ },
+ {
+  "answer": "CAJU",
+  "clue": "Fruta cuja castanha é cobiçada"
+ },
+ {
+  "answer": "ACAI",
+  "clue": "Fruta roxa servida na tigela"
+ },
+ {
+  "answer": "MANDIOCA",
+  "clue": "Raiz também chamada aipim ou macaxeira"
+ },
+ {
+  "answer": "GUARANA",
+  "clue": "Fruto amazônico que virou refrigerante"
+ },
+ {
+  "answer": "CAIPIRA",
+  "clue": "Habitante da roça paulista"
+ },
+ {
+  "answer": "GAUCHO",
+  "clue": "Habitante dos pampas do Sul"
+ },
+ {
+  "answer": "ASSIS",
+  "clue": "Machado de __, autor de Dom Casmurro"
+ },
+ {
+  "answer": "CAPITU",
+  "clue": "Personagem de olhos de ressaca"
+ },
+ {
+  "answer": "IRACEMA",
+  "clue": "Virgem dos lábios de mel, de José de Alencar"
+ },
+ {
+  "answer": "ALENCAR",
+  "clue": "José de __, autor de O Guarani"
+ },
+ {
+  "answer": "ROSA",
+  "clue": "Guimarães __, autor de Grande Sertão: Veredas"
+ },
+ {
+  "answer": "AMADO",
+  "clue": "Jorge __, de Gabriela, Cravo e Canela"
+ },
+ {
+  "answer": "ANDRADE",
+  "clue": "Mário de __, autor de Macunaíma"
+ },
+ {
+  "answer": "TARSILA",
+  "clue": "Pintora modernista do Abaporu"
+ },
+ {
+  "answer": "ABAPORU",
+  "clue": "Obra de Tarsila, \"o homem que come gente\""
+ },
+ {
+  "answer": "OSCAR",
+  "clue": "Estatueta mais cobiçada do cinema"
+ },
+ {
+  "answer": "BALE",
+  "clue": "Dança clássica de sapatilhas de ponta"
+ },
+ {
+  "answer": "SONATA",
+  "clue": "Peça musical para um ou dois instrumentos"
+ },
+ {
+  "answer": "TENOR",
+  "clue": "Voz masculina aguda do canto lírico"
+ },
+ {
+  "answer": "SOPRANO",
+  "clue": "Voz feminina mais aguda do canto lírico"
+ },
+ {
+  "answer": "VIOLINO",
+  "clue": "Instrumento de arco de Paganini"
+ },
+ {
+  "answer": "PIANO",
+  "clue": "Instrumento de teclas e martelos"
+ },
+ {
+  "answer": "FLAUTA",
+  "clue": "A __ Mágica, ópera de Mozart"
+ },
+ {
+  "answer": "HARPA",
+  "clue": "Instrumento de cordas dedilhadas, dos anjos"
+ },
+ {
+  "answer": "TAMBOR",
+  "clue": "Instrumento de percussão de couro esticado"
+ },
+ {
+  "answer": "SANFONA",
+  "clue": "Fole musical do Nordeste, o acordeão"
+ },
+ {
+  "answer": "VIOLA",
+  "clue": "Instrumento do repente e da música caipira"
+ },
+ {
+  "answer": "ATOMO",
+  "clue": "Partícula que se julgava indivisível"
+ },
+ {
+  "answer": "NEUTRON",
+  "clue": "Partícula sem carga do núcleo"
+ },
+ {
+  "answer": "PROTON",
+  "clue": "Partícula positiva do núcleo"
+ },
+ {
+  "answer": "ENERGIA",
+  "clue": "Capacidade de realizar trabalho"
+ },
+ {
+  "answer": "FORCA",
+  "clue": "Jogo de adivinhar letras antes do boneco completar"
+ },
+ {
+  "answer": "NEWTON",
+  "clue": "Cientista da maçã e unidade de força"
+ },
+ {
+  "answer": "EINSTEIN",
+  "clue": "Gênio da relatividade"
+ },
+ {
+  "answer": "DARWIN",
+  "clue": "Pai da teoria da evolução"
+ },
+ {
+  "answer": "GALILEU",
+  "clue": "Defendeu que a Terra gira em torno do Sol"
+ },
+ {
+  "answer": "CURIE",
+  "clue": "Marie, ganhadora de dois Nobel"
+ },
+ {
+  "answer": "PLANETA",
+  "clue": "Corpo celeste que orbita uma estrela"
+ },
+ {
+  "answer": "COMETA",
+  "clue": "Astro de cauda luminosa"
+ },
+ {
+  "answer": "GALAXIA",
+  "clue": "Conjunto de bilhões de estrelas"
+ },
+ {
+  "answer": "ORBITA",
+  "clue": "Trajetória de um astro em torno de outro"
+ },
+ {
+  "answer": "ECLIPSE",
+  "clue": "Quando a Lua esconde o Sol"
+ },
+ {
+  "answer": "MARTE",
+  "clue": "Planeta vermelho"
+ },
+ {
+  "answer": "VENUS",
+  "clue": "Planeta mais quente do Sistema Solar"
+ },
+ {
+  "answer": "SATURNO",
+  "clue": "Planeta dos anéis"
+ },
+ {
+  "answer": "JUPITER",
+  "clue": "Maior planeta do Sistema Solar"
+ },
+ {
+  "answer": "ASTRO",
+  "clue": "Sol, lua ou estrela"
+ },
+ {
+  "answer": "LASER",
+  "clue": "Feixe de luz concentrada"
+ },
+ {
+  "answer": "PRISMA",
+  "clue": "Decompõe a luz em cores"
+ },
+ {
+  "answer": "ARCOIRIS",
+  "clue": "Fenômeno colorido depois da chuva"
+ },
+ {
+  "answer": "VACINA",
+  "clue": "Protege contra doenças ensinando o corpo a reagir"
+ },
+ {
+  "answer": "CELULA",
+  "clue": "Unidade básica dos seres vivos"
+ },
+ {
+  "answer": "GENE",
+  "clue": "Unidade da hereditariedade"
+ },
+ {
+  "answer": "OSMOSE",
+  "clue": "Passagem de água por membrana semipermeável"
+ },
+ {
+  "answer": "MOLECULA",
+  "clue": "Reunião de átomos ligados"
+ },
+ {
+  "answer": "OXIGENIO",
+  "clue": "Gás que respiramos"
+ },
+ {
+  "answer": "HELIO",
+  "clue": "Gás leve dos balões de festa"
+ },
+ {
+  "answer": "CARBONO",
+  "clue": "Elemento da vida e do diamante"
+ },
+ {
+  "answer": "FERRO",
+  "clue": "Metal atraído pelo ímã"
+ },
+ {
+  "answer": "COBRE",
+  "clue": "Metal dos fios elétricos"
+ },
+ {
+  "answer": "ZINCO",
+  "clue": "Metal usado na galvanização"
+ },
+ {
+  "answer": "ESTANHO",
+  "clue": "Metal usado na solda e nas latas"
+ },
+ {
+  "answer": "PLATINA",
+  "clue": "Metal nobre mais raro que o ouro"
+ },
+ {
+  "answer": "DESAFIO",
+  "clue": "Prova que testa a coragem ou a habilidade"
+ },
+ {
+  "answer": "ENIGMA",
+  "clue": "Mistério difícil de decifrar"
+ },
+ {
+  "answer": "CHARADA",
+  "clue": "Adivinha cuja resposta é uma palavra"
+ },
+ {
+  "answer": "ENREDO",
+  "clue": "Trama de uma história"
+ },
+ {
+  "answer": "ROTEIRO",
+  "clue": "Texto de um filme ou plano de viagem"
+ },
+ {
+  "answer": "PALCO",
+  "clue": "Tablado onde atuam os artistas"
+ },
+ {
+  "answer": "PLATEIA",
+  "clue": "Público de um espetáculo"
+ },
+ {
+  "answer": "ATRIZ",
+  "clue": "Intérprete feminina de papéis"
+ },
+ {
+  "answer": "LIVRARIA",
+  "clue": "Loja onde se compram obras literárias"
+ },
+ {
+  "answer": "ORIGAMI",
+  "clue": "Arte japonesa de dobrar papel"
+ },
+ {
+  "answer": "SAMURAI",
+  "clue": "Guerreiro do Japão feudal"
+ },
+ {
+  "answer": "SUSHI",
+  "clue": "Prato japonês de arroz e peixe cru"
+ },
+ {
+  "answer": "KIMONO",
+  "clue": "Veste tradicional japonesa"
+ },
+ {
+  "answer": "TOQUIO",
+  "clue": "Capital do Japão"
+ },
+ {
+  "answer": "PEQUIM",
+  "clue": "Capital da China"
+ },
+ {
+  "answer": "CAIRO",
+  "clue": "Capital do Egito"
+ },
+ {
+  "answer": "ATENAS",
+  "clue": "Capital da Grécia, berço da democracia"
+ },
+ {
+  "answer": "PARIS",
+  "clue": "Cidade-luz"
+ },
+ {
+  "answer": "LONDRES",
+  "clue": "Capital do Big Ben"
+ },
+ {
+  "answer": "LISBOA",
+  "clue": "Capital que abriga a Torre de Belém"
+ },
+ {
+  "answer": "MADRI",
+  "clue": "Capital espanhola do Museu do Prado"
+ },
+ {
+  "answer": "BERLIM",
+  "clue": "Capital alemã dividida por um muro até 1989"
+ },
+ {
+  "answer": "MOSCOU",
+  "clue": "Capital russa da Praça Vermelha"
+ },
+ {
+  "answer": "VENEZA",
+  "clue": "Cidade italiana dos canais"
+ },
+ {
+  "answer": "EGITO",
+  "clue": "País das pirâmides e do Nilo"
+ },
+ {
+  "answer": "PERU",
+  "clue": "País de Machu Picchu"
+ },
+ {
+  "answer": "CHILE",
+  "clue": "País comprido entre os Andes e o Pacífico"
+ },
+ {
+  "answer": "CUBA",
+  "clue": "Maior ilha do Caribe"
+ },
+ {
+  "answer": "INDIA",
+  "clue": "País do Taj Mahal"
+ },
+ {
+  "answer": "CHINA",
+  "clue": "País da Grande Muralha"
+ },
+ {
+  "answer": "JAPAO",
+  "clue": "País do sol nascente"
+ },
+ {
+  "answer": "SUECIA",
+  "clue": "País escandinavo de Estocolmo"
+ },
+ {
+  "answer": "SUICA",
+  "clue": "País dos bancos, relógios e queijo furado"
+ },
+ {
+  "answer": "GRECIA",
+  "clue": "País do Partenon"
+ },
+ {
+  "answer": "ZEUS",
+  "clue": "Chefe dos deuses gregos"
+ },
+ {
+  "answer": "ATENA",
+  "clue": "Deusa grega da sabedoria"
+ },
+ {
+  "answer": "APOLO",
+  "clue": "Deus grego do Sol e da música"
+ },
+ {
+  "answer": "HEROI",
+  "clue": "Protagonista de feitos corajosos"
+ },
+ {
+  "answer": "LENDA",
+  "clue": "Narrativa tradicional entre história e fantasia"
+ },
+ {
+  "answer": "MITO",
+  "clue": "Relato fabuloso de deuses e heróis"
+ },
+ {
+  "answer": "FARAO",
+  "clue": "Soberano do antigo Egito"
+ },
+ {
+  "answer": "MUMIA",
+  "clue": "Corpo preservado por embalsamamento"
+ },
+ {
+  "answer": "ESFINGE",
+  "clue": "Monstro que propunha enigmas a Édipo"
+ },
+ {
+  "answer": "CESAR",
+  "clue": "Imperador romano assassinado nos idos de março"
+ },
+ {
+  "answer": "ONCA",
+  "clue": "Maior felino das Américas, de pelagem pintada"
+ },
+ {
+  "answer": "TUCANO",
+  "clue": "Ave de bico enorme e colorido"
+ },
+ {
+  "answer": "SABIA",
+  "clue": "Ave cantora, símbolo do Brasil"
+ },
+ {
+  "answer": "COLIBRI",
+  "clue": "Ave que paira no ar batendo as asas sem parar"
+ },
+ {
+  "answer": "TAMANDUA",
+  "clue": "Mamífero de língua longa que come formigas"
+ },
+ {
+  "answer": "PREGUICA",
+  "clue": "Animal lento que vive pendurado em árvores"
+ },
+ {
+  "answer": "CAPIVARA",
+  "clue": "Maior roedor do mundo"
+ },
+ {
+  "answer": "LOBO",
+  "clue": "Ancestral do cachorro"
+ },
+ {
+  "answer": "RAPOSA",
+  "clue": "Animal esperto das fábulas"
+ },
+ {
+  "answer": "CORUJA",
+  "clue": "Ave de olhos grandes e hábitos noturnos"
+ },
+ {
+  "answer": "GAVIAO",
+  "clue": "Ave de rapina de olhar afiado"
+ },
+ {
+  "answer": "JABUTI",
+  "clue": "Réptil terrestre de casco, parente da tartaruga"
+ },
+ {
+  "answer": "GOLFINHO",
+  "clue": "Mamífero marinho brincalhão e inteligente"
+ },
+ {
+  "answer": "BALEIA",
+  "clue": "Maior mamífero do planeta"
+ },
+ {
+  "answer": "POLVO",
+  "clue": "Molusco de oito braços"
+ },
+ {
+  "answer": "LULA",
+  "clue": "Molusco de dez tentáculos"
+ },
+ {
+  "answer": "ABELHA",
+  "clue": "Produz mel e vive em colmeia"
+ },
+ {
+  "answer": "FORMIGA",
+  "clue": "Inseto operário que vive em colônias"
+ },
+ {
+  "answer": "LIBELULA",
+  "clue": "Inseto de asas finas que voa sobre lagos"
+ },
+ {
+  "answer": "ARANHA",
+  "clue": "Tece teias"
+ },
+ {
+  "answer": "QUEIJO",
+  "clue": "Derivado do leite, pode ser minas ou coalho"
+ },
+ {
+  "answer": "MANTEIGA",
+  "clue": "Gordura do leite batida"
+ },
+ {
+  "answer": "BOMBOM",
+  "clue": "Chocolate recheado em porção pequena"
+ },
+ {
+  "answer": "PIPOCA",
+  "clue": "Milho que estoura no cinema"
+ },
+ {
+  "answer": "PIZZA",
+  "clue": "Disco de massa com queijo, nascido em Nápoles"
+ },
+ {
+  "answer": "MASSA",
+  "clue": "Macarrão, lasanha e afins"
+ },
+ {
+  "answer": "ARROZ",
+  "clue": "Companheiro do feijão"
+ },
+ {
+  "answer": "FEIJAO",
+  "clue": "Grão que acompanha o arroz"
+ },
+ {
+  "answer": "PIMENTA",
+  "clue": "Tempero que arde"
+ },
+ {
+  "answer": "CANELA",
+  "clue": "Casca aromática do arroz-doce"
+ },
+ {
+  "answer": "CRAVO",
+  "clue": "Botão seco usado como especiaria"
+ },
+ {
+  "answer": "SAL",
+  "clue": "Tempero branco do mar"
+ },
+ {
+  "answer": "MEL",
+  "clue": "Doce néctar das abelhas"
+ },
+ {
+  "answer": "PUDIM",
+  "clue": "Sobremesa de leite condensado com calda"
+ },
+ {
+  "answer": "GOL",
+  "clue": "Alegria do torcedor"
+ },
+ {
+  "answer": "TENIS",
+  "clue": "Esporte de raquete e quadra de saibro"
+ },
+ {
+  "answer": "JUDO",
+  "clue": "Arte marcial do tatame"
+ },
+ {
+  "answer": "NATACAO",
+  "clue": "Esporte de piscina"
+ },
+ {
+  "answer": "CORRIDA",
+  "clue": "Prova de velocidade a pé"
+ },
+ {
+  "answer": "MARATONA",
+  "clue": "Prova de 42 quilômetros"
+ },
+ {
+  "answer": "XADREZ",
+  "clue": "Jogo de reis e bispos em tabuleiro"
+ },
+ {
+  "answer": "DAMAS",
+  "clue": "Jogo de peças que \"comem\" na diagonal"
+ },
+ {
+  "answer": "BOLICHE",
+  "clue": "Jogo de pinos derrubados por bola"
+ },
+ {
+  "answer": "SURFE",
+  "clue": "Esporte sobre as ondas"
+ },
+ {
+  "answer": "ARCO",
+  "clue": "Arma do esporte da flecha"
+ },
+ {
+  "answer": "SONHO",
+  "clue": "Aventura noturna da mente"
+ },
+ {
+  "answer": "SAUDADE",
+  "clue": "Palavra tão nossa, de difícil tradução"
+ },
+ {
+  "answer": "CARINHO",
+  "clue": "Gesto de afeto"
+ },
+ {
+  "answer": "ABRACO",
+  "clue": "Aperto afetuoso com os braços"
+ },
+ {
+  "answer": "SORRISO",
+  "clue": "Curva que alegra o rosto"
+ },
+ {
+  "answer": "LAGRIMA",
+  "clue": "Gota que escorre quando se chora"
+ },
+ {
+  "answer": "AMIGO",
+  "clue": "Companheiro de confiança"
+ },
+ {
+  "answer": "FAMILIA",
+  "clue": "Pais, filhos e irmãos"
+ },
+ {
+  "answer": "PARADOXO",
+  "clue": "Ideia contraditória que pode ser verdadeira"
+ },
+ {
+  "answer": "ALEGORIA",
+  "clue": "Representação de ideias por meio de figuras"
+ },
+ {
+  "answer": "METAFORA",
+  "clue": "Figura que compara sem usar \"como\""
+ },
+ {
+  "answer": "ANTONIMO",
+  "clue": "Palavra de sentido oposto"
+ },
+ {
+  "answer": "SINONIMO",
+  "clue": "Palavra de sentido parecido"
+ },
+ {
+  "answer": "HIPOTESE",
+  "clue": "Suposição a ser testada"
+ },
+ {
+  "answer": "ECLETICO",
+  "clue": "Que reúne influências variadas"
+ },
+ {
+  "answer": "EFEMERO",
+  "clue": "Que dura muito pouco"
+ },
+ {
+  "answer": "SERENO",
+  "clue": "Calmo, tranquilo, sem preocupações"
+ },
+ {
+  "answer": "CONCISO",
+  "clue": "Que diz muito com poucas palavras"
+ },
+ {
+  "answer": "ARDUO",
+  "clue": "Difícil e trabalhoso"
+ },
+ {
+  "answer": "SUTIL",
+  "clue": "Delicado, quase imperceptível"
+ },
+ {
+  "answer": "ASTUTO",
+  "clue": "Esperto e perspicaz"
+ },
+ {
+  "answer": "LUCIDO",
+  "clue": "Que raciocina com clareza"
+ },
+ {
+  "answer": "FUGAZ",
+  "clue": "Passageiro, que escapa rápido"
+ },
+ {
+  "answer": "TENAZ",
+  "clue": "Que não desiste fácil"
+ },
+ {
+  "answer": "VIGOR",
+  "clue": "Força e energia"
+ },
+ {
+  "answer": "ESBELTO",
+  "clue": "Elegante e esguio"
+ },
+ {
+  "answer": "OPULENTO",
+  "clue": "Rico e luxuoso"
+ },
+ {
+  "answer": "PROLIXO",
+  "clue": "Que fala ou escreve demais"
+ },
+ {
+  "answer": "ELO",
+  "clue": "Ligação de uma corrente"
+ },
+ {
+  "answer": "EIXO",
+  "clue": "Haste em torno da qual algo gira"
+ },
+ {
+  "answer": "ERA",
+  "clue": "Longo período histórico"
+ },
+ {
+  "answer": "EGO",
+  "clue": "O \"eu\" na psicologia"
+ },
+ {
+  "answer": "IRA",
+  "clue": "Fúria"
+ },
+ {
+  "answer": "ODE",
+  "clue": "Poema de louvor"
+ },
+ {
+  "answer": "USO",
+  "clue": "Ato de se servir de algo"
  }
 ]

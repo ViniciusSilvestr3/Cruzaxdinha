@@ -9,7 +9,7 @@ server.js           → servidor HTTP + WebSocket + API de palavras
 lib/generator.js    → gera a grade (10×8) a partir do banco
 lib/rooms.js        → regras do jogo, no servidor (o cliente nunca recebe as respostas)
 lib/words.js        → banco SQLite e validação das palavras
-data/seed-words.json→ 90 palavras iniciais
+data/seed-words.json→ 337 palavras iniciais
 ```
 
 ## Rodar no seu computador
@@ -18,12 +18,15 @@ data/seed-words.json→ 90 palavras iniciais
 npm install
 cp .env.example .env        # e troque a API_KEY
 export $(grep -v '^#' .env | xargs)
-npm run seed                # carrega as 90 palavras iniciais
 npm start                   # http://localhost:3000
 npm test                    # teste de ponta a ponta (API + sala + partida completa)
 ```
 
+Na primeira vez, com o banco vazio, o servidor carrega sozinho as 337 palavras iniciais (`data/seed-words.json`).
+
 Abra duas abas, crie uma sala numa e entre pelo código (ou pelo link do botão **Convidar**) na outra.
+
+Quando a cruzada fecha, aparece a tela de fim com **Jogar de novo** (gera outro tabuleiro na mesma sala, mantendo os pontos, e evita repetir as palavras do anterior quando o banco é grande o bastante) e **Sair da sala** (libera a vaga; sala vazia é apagada).
 
 ## API de palavras
 
@@ -60,7 +63,7 @@ O servidor precisa de um **disco persistente** para o arquivo SQLite (senão o b
 
 - **Render / Railway / Fly.io:** crie um *Web Service* a partir deste repositório (Dockerfile incluso), monte um disco em `/data` e defina `API_KEY`, `DB_PATH=/data/cruzadas.db`. A porta vem da variável `PORT`.
 - **VPS própria:** `docker build -t cruzaxdinha . && docker run -d -p 80:3000 -v cruzaxdinha-data:/data -e API_KEY=... cruzaxdinha`.
-- Depois do deploy, rode o `feed.js` apontando para o endereço novo.
+- Depois do deploy, as 337 palavras iniciais entram sozinhas. Para acrescentar mais, rode o `feed.js` apontando para o endereço novo.
 
 Use sempre HTTPS (as hospedagens acima já entregam). O jogo usa `wss://` automaticamente.
 
@@ -75,4 +78,3 @@ Use sempre HTTPS (as hospedagens acima já entregam). O jogo usa `wss://` automa
 ## Ideias para depois
 
 Contas de usuário, mais de 2 jogadores por sala, grades maiores (mude `R`/`C` em `lib/generator.js`), categorias de palavras, ranking, tela de administração para aprovar palavras.
-#

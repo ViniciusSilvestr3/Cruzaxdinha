@@ -74,12 +74,14 @@ const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim(
 const validToken = (t) => typeof t === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(t);
 const validCode = (c) => typeof c === 'string' && /^[A-Za-z]{4}$/.test(c);
 
+const joinedMsg = (room, p) => JSON.stringify({ t: 'joined', code: room.code, you: p?.id || null, round: room.round || 1, puz: room.clientPuzzle() });
+
 function attach(ws, room, token, name) {
   const p = room.addPlayer(token, name);
   ws.ctx = { room, player: p };
   if (p) { if (!room.sockets.has(p.id)) room.sockets.set(p.id, new Set()); room.sockets.get(p.id).add(ws); }
   else room.spectators.add(ws);
-  ws.send(JSON.stringify({ t: 'joined', code: room.code, you: p?.id || null, puz: room.clientPuzzle() }));
+  ws.send(joinedMsg(room, p));
   rooms.broadcast(room);
 }
 
@@ -117,6 +119,20 @@ wss.on('connection', (ws) => {
     }
     if (!room) return;
     if (m.t === 'pend' && player) { if (room.setPend(player, m.pend)) rooms.broadcast(room); else ws.send(JSON.stringify(room.viewFor(player))); }
+    else if (m.t === 'again' && player) {
+      if (!room.won()) return;
+      const r = rooms.newRound(room);
+      if (r.error) return err(r.error);
+      for (const p of room.players) for (const s of room.sockets.get(p.id) || []) if (s.readyState === 1) s.send(joinedMsg(room, p));
+      for (const s of room.spectators) if (s.readyState === 1) s.send(joinedMsg(room, null));
+      rooms.broadcast(room);
+    } else if (m.t === 'leave') {
+      if (player) { room.sockets.get(player.id)?.delete(ws); if (!room.sockets.get(player.id)?.size) room.sockets.delete(player.id); room.leave(player.token); }
+      else room.spectators.delete(ws);
+      ws.ctx = { room: null, player: null };
+      if (!rooms.removeIfEmpty(room)) rooms.broadcast(room);
+      ws.send(JSON.stringify({ t: 'left' }));
+    }
     else if (m.t === 'pass' && player) { if (room.pass(player)) rooms.broadcast(room); }
     else if (m.t === 'mul' && player) {
       const r = room.mulligan(player, m.idxs);

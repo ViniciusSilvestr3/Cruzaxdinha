@@ -69,7 +69,24 @@ while (!room.won() && turns < 400) {
 console.log(`cruzada completa: ${room.won()} em ${turns} turnos, pontos: ${room.score}, trocas de letras: ${swaps}`);
 assert.ok(room.won(), 'o jogo travou antes de terminar');
 assert.ok(a.errors.length === 0 && b.errors.length === 0, 'erros: ' + a.errors + b.errors);
+// --- novo tabuleiro na mesma sala ---
+const oldWords = new Set(room.puz.words.map((w) => w.a));
+let joinedAgain = 0; a.ws.on('message', (d) => { if (JSON.parse(d).t === 'joined') joinedAgain++; });
+a.send({ t: 'again' }); await wait(); await wait();
+assert.equal(room.round, 2, 'deveria ir para a rodada 2');
+assert.ok(!room.won() && Object.keys(room.board).length === 0, 'tabuleiro novo deve estar vazio');
+assert.equal(joinedAgain, 1, 'o cliente recebe o novo tabuleiro');
+const overlap = room.puz.words.filter((w) => oldWords.has(w.a)).length;
+console.log(`rodada 2: ${room.puz.words.length} palavras, ${overlap} repetidas da rodada 1, pontos mantidos: ${room.score}`);
+assert.ok(room.score > 0);
+b.send({ t: 'again' }); await wait(); assert.equal(room.round, 2, 'again com jogo em andamento é ignorado');
+// --- sair da sala ---
+b.send({ t: 'leave' }); await wait(); await wait();
+assert.equal(room.players.length, 1, 'um jogador saiu');
+assert.ok(rooms.get(code), 'sala continua com 1 jogador');
+a.send({ t: 'leave' }); c3.send({ t: 'leave' }); await wait(); await wait();
+assert.equal(rooms.get(code), null, 'sala vazia é removida');
 // jogada inválida: letra que o jogador não tem
-a.send({ t: 'pend', pend: { '0,0': 99 } }); await wait();
+
 console.log('OK ✔');
 process.exit(0);
