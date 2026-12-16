@@ -30,9 +30,11 @@ Abra duas abas, crie uma sala numa e entre pelo código (ou pelo link do botão 
 - **Dupla:** 2 jogadores, tabuleiro 10×8 (cerca de 9 palavras).
 - **Turma:** de 2 a 4 jogadores, tabuleiro maior 13×9 (cerca de 15 palavras). Pode começar com 2 e entrar mais gente com o código. Cada jogador ganha um bichinho: gato, cachorro, coelho ou urso.
 
-Cada palavra completada dispara uma comemoração: som de fanfarra com aplausos, letras douradas ondulando, faixa com a palavra e o nome de quem fechou, confete e flash de luz. Os pontos da dupla/turma são somados, e cada jogador vê também a própria contribuição.
+**Estrelas ⭐:** 10 por letra certa, +50 por palavra completa, bônus de sequência para turnos sem erro e **+30 de "mão limpa"** quando o jogador gasta toda a mão (3 letras ou mais, todas certas) no mesmo turno. No fim da cruzada aparece o ranking de quem coletou mais estrelas (com medalhas e empate). **A cada rodada nova, todas as estrelas e a sequência voltam a zero**, para ninguém começar com vantagem.
 
-Quando a cruzada fecha, aparece a tela de fim com **Jogar de novo** (gera outro tabuleiro na mesma sala, mantendo os pontos, e evita repetir as palavras do anterior quando o banco é grande o bastante) e **Sair da sala** (libera a vaga; sala vazia é apagada).
+Cada palavra completada dispara uma comemoração: som de fanfarra com aplausos, letras douradas ondulando, faixa com a palavra e o nome de quem fechou, confete e flash de luz. As estrelas da equipe são somadas, e cada jogador vê também a própria contagem.
+
+Quando a cruzada fecha, aparece a tela de fim com **Jogar de novo** (gera outro tabuleiro na mesma sala, com as estrelas zeradas, e evita repetir as palavras do anterior quando o banco é grande o bastante) e **Sair da sala** (libera a vaga; sala vazia é apagada).
 
 ## API de palavras
 

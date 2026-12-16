@@ -34,7 +34,7 @@ console.log('stats →', JSON.stringify(st));
 const url = base.replace('http', 'ws') + '/ws';
 function client(name) {
   const ws = new WebSocket(url); const c = { ws, name, token: name.padEnd(20, 'x'), state: null, puz: null, errors: [], waiters: [] };
-  ws.on('message', (d) => { const m = JSON.parse(d); if (m.t === 'state') { c.state = m; c.waiters.splice(0).forEach((f) => f()); } if (m.t === 'joined') c.puz = m; if (m.t === 'error') c.errors.push(m.msg); });
+  ws.on('message', (d) => { const m = JSON.parse(d); if (m.t === 'state') { c.state = m; c.waiters.splice(0).forEach((f) => f()); } if (m.t === 'joined') c.puz = m; if (m.t === 'error') c.errors.push(m.msg); if (m.t === 'swapped') c.swapped = (c.swapped || 0) + 1; });
   c.send = (o) => ws.send(JSON.stringify(o));
   c.next = () => new Promise((res) => c.waiters.push(res));
   c.open = new Promise((res) => ws.on('open', res));
@@ -70,6 +70,10 @@ console.log(`cruzada completa: ${room.won()} em ${turns} turnos, pontos: ${room.
 assert.ok(room.won(), 'o jogo travou antes de terminar');
 assert.ok(a.errors.length === 0 && b.errors.length === 0, 'erros: ' + a.errors + b.errors);
 // --- novo tabuleiro na mesma sala ---
+assert.ok(Array.isArray(room.final) && room.final.length === 2, 'ranking final fica guardado');
+assert.ok(room.final[0].pts >= room.final[1].pts, 'ranking ordenado por estrelas');
+assert.ok(a.state.final && a.state.final.length === 2, 'o cliente recebe o ranking');
+console.log('ranking final:', room.final.map((x) => x.name + '=' + x.pts).join(' > '));
 const oldWords = new Set(room.puz.words.map((w) => w.a));
 let joinedAgain = 0; a.ws.on('message', (d) => { if (JSON.parse(d).t === 'joined') joinedAgain++; });
 a.send({ t: 'again' }); await wait(); await wait();
@@ -77,8 +81,12 @@ assert.equal(room.round, 2, 'deveria ir para a rodada 2');
 assert.ok(!room.won() && Object.keys(room.board).length === 0, 'tabuleiro novo deve estar vazio');
 assert.equal(joinedAgain, 1, 'o cliente recebe o novo tabuleiro');
 const overlap = room.puz.words.filter((w) => oldWords.has(w.a)).length;
-console.log(`rodada 2: ${room.puz.words.length} palavras, ${overlap} repetidas da rodada 1, pontos mantidos: ${room.score}`);
-assert.ok(room.score > 0);
+console.log(`rodada 2: ${room.puz.words.length} palavras, ${overlap} repetidas da rodada 1`);
+assert.equal(room.score, 0, 'estrelas da equipe zeram na rodada nova');
+assert.ok(room.players.every((p) => p.pts === 0), 'estrelas de cada jogador zeram na rodada nova');
+assert.equal(room.streak, 0, 'sequência também zera');
+assert.equal(a.state.final, null);
+assert.ok(a.state.order.every((p) => p.pts === 0), 'o cliente vê todos com 0 estrelas');
 b.send({ t: 'again' }); await wait(); assert.equal(room.round, 2, 'again com jogo em andamento é ignorado');
 // --- sair da sala ---
 b.send({ t: 'leave' }); await wait(); await wait();
@@ -88,6 +96,47 @@ a.send({ t: 'leave' }); c3.send({ t: 'leave' }); await wait(); await wait();
 assert.equal(rooms.get(code), null, 'sala vazia é removida');
 // jogada inválida: letra que o jogador não tem
 
+// --- troca de letras (mulligan): uma vez por turno, por jogador ---
+{
+  const x = client('Mulia'), y = client('Mulib'); await Promise.all([x.open, y.open]);
+  x.send({ t: 'create', name: 'Mulia', token: x.token }); await x.next();
+  const mc = x.puz.code, mr = rooms.get(mc);
+  y.send({ t: 'join', code: mc, name: 'Mulib', token: y.token }); await y.next();
+  const byName = { Mulia: x, Mulib: y };
+  let okSwaps = 0;
+  for (let turn = 0; turn < 8; turn++) {
+    const act = mr.active(), me = byName[act.name], other = act.name === 'Mulia' ? y : x;
+    const before = me.state.rack.join('');
+    other.errors.length = 0; me.errors.length = 0;
+    other.send({ t: 'mul', idxs: [0, 1] }); await wait(); assert.ok(other.errors[0]?.includes('sua vez'), 'quem não está na vez não troca');
+    me.send({ t: 'mul', idxs: [0, 1, 2].slice(0, 1 + (turn % 3)) }); await wait(); await wait();
+    assert.equal(me.errors.length, 0, 'troca válida não deve dar erro: ' + me.errors);
+    assert.notEqual(me.state.rack.join(''), before, 'a mão deveria mudar (turno ' + turn + ')');
+    assert.equal(me.state.mulUsed, true);
+    me.send({ t: 'mul', idxs: [3] }); await wait(); assert.ok(me.errors.at(-1)?.includes('já trocou'), 'segunda troca no mesmo turno é recusada');
+    okSwaps++;
+    me.send({ t: 'pass' }); await wait(); await wait();
+    assert.equal(me.state.mulUsed, false, 'no turno seguinte a troca volta a estar disponível');
+  }
+  // bônus "mão limpa": gastar toda a mão (3+ letras) num turno, tudo certo = +30
+  {
+    const act = mr.active(), cl = byName[act.name], open = Object.keys(mr.sol).filter((k) => !mr.board[k]);
+    const picks = open.slice(0, 3); act.rack = [mr.sol[picks[0]], mr.sol[picks[1]], mr.sol[picks[2]], '', '', '', ''];
+    act.pend = {}; picks.forEach((k, i) => { act.pend[k] = i; });
+    const antes = act.pts; mr.pass(act);
+    assert.equal(mr.ev.hand, 30, 'mão limpa dá +30'); assert.ok(act.pts - antes >= 30 + 3 * 10, 'estrelas do jogador subiram');
+    // sem bônus quando sobra letra na mão
+    const act2 = mr.active(), open2 = Object.keys(mr.sol).filter((k) => !mr.board[k]);
+    act2.rack = [mr.sol[open2[0]], mr.sol[open2[1]], mr.sol[open2[2]], 'Z', '', '', ''];
+    act2.pend = { [open2[0]]: 0, [open2[1]]: 1, [open2[2]]: 2 }; mr.pass(act2);
+    assert.equal(mr.ev.hand, 0, 'sem bônus se sobrou letra'); console.log('bônus mão limpa: +30 só quando a mão toda é gasta');
+  }
+  // saco vazio: explica o motivo em vez de falhar em silêncio
+  mr.drawn = mr.eff().length; const a2 = byName[mr.active().name]; a2.errors.length = 0;
+  a2.send({ t: 'mul', idxs: [0] }); await wait(); assert.ok(a2.errors[0]?.includes('saco está vazio'), 'saco vazio deve explicar: ' + a2.errors[0]);
+  // selecionar só letras já colocadas no tabuleiro: explica também
+  console.log(`troca de letras: ${okSwaps}/8 turnos OK, uma por turno, para os dois jogadores`);
+}
 // --- modo Turma: 4 jogadores, tabuleiro maior ---
 const names = ['Ana', 'Bia', 'Caio', 'Duda', 'Eva'];
 const sq = names.map((n) => client(n)); await Promise.all(sq.map((c) => c.open));

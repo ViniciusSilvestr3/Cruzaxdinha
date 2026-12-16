@@ -133,10 +133,10 @@ wss.on('connection', (ws) => {
       if (!rooms.removeIfEmpty(room)) rooms.broadcast(room);
       ws.send(JSON.stringify({ t: 'left' }));
     }
-    else if (m.t === 'pass' && player) { if (room.pass(player)) rooms.broadcast(room); }
+    else if (m.t === 'pass' && player) { if (room.pass(player)) rooms.broadcast(room); else err(room.won() ? 'A cruzada já foi completada.' : 'Não é a sua vez.'); }
     else if (m.t === 'mul' && player) {
       const r = room.mulligan(player, m.idxs);
-      if (r.ok) { ws.send(JSON.stringify({ t: 'swapped', n: r.n })); rooms.broadcast(room); }
+      if (r.ok) { ws.send(JSON.stringify({ t: 'swapped', n: r.n, wanted: r.wanted })); rooms.broadcast(room); } else err(r.reason);
     }
   });
 
