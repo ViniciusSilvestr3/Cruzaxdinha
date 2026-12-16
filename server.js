@@ -107,7 +107,7 @@ wss.on('connection', (ws) => {
       let r;
       if (m.t === 'create') {
         if (rooms.map.size >= MAX_ROOMS) return err('Servidor cheio, tente mais tarde.');
-        const res = rooms.create();
+        const res = rooms.create(m.mode === 'squad' ? 'squad' : 'duo');
         if (res.error) return err(res.error);
         r = res.room;
       } else {

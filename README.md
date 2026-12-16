@@ -1,6 +1,6 @@
 # CruzaXdinha
 
-Palavras cruzadas cooperativas por turnos para 2 pessoas, com salas, apelidos, gatinho e cachorrinho chibi, sons suaves e pontos.
+Palavras cruzadas cooperativas por turnos para 2 a 4 pessoas, com salas, apelidos, gatinho e cachorrinho chibi, sons suaves e pontos.
 As **palavras e dicas vêm de uma API própria**: você alimenta o banco e o servidor monta grades novas sozinho, sem mexer no código.
 
 ```
@@ -25,6 +25,12 @@ npm test                    # teste de ponta a ponta (API + sala + partida compl
 Na primeira vez, com o banco vazio, o servidor carrega sozinho as 337 palavras iniciais (`data/seed-words.json`).
 
 Abra duas abas, crie uma sala numa e entre pelo código (ou pelo link do botão **Convidar**) na outra.
+
+**Dois modos** (escolhidos ao criar a sala):
+- **Dupla:** 2 jogadores, tabuleiro 10×8 (cerca de 9 palavras).
+- **Turma:** de 2 a 4 jogadores, tabuleiro maior 13×9 (cerca de 15 palavras). Pode começar com 2 e entrar mais gente com o código. Cada jogador ganha um bichinho: gato, cachorro, coelho ou urso.
+
+Cada palavra completada dispara uma comemoração: som de fanfarra com aplausos, letras douradas ondulando, faixa com a palavra e o nome de quem fechou, confete e flash de luz. Os pontos da dupla/turma são somados, e cada jogador vê também a própria contribuição.
 
 Quando a cruzada fecha, aparece a tela de fim com **Jogar de novo** (gera outro tabuleiro na mesma sala, mantendo os pontos, e evita repetir as palavras do anterior quando o banco é grande o bastante) e **Sair da sala** (libera a vaga; sala vazia é apagada).
 
@@ -72,9 +78,9 @@ Use sempre HTTPS (as hospedagens acima já entregam). O jogo usa `wss://` automa
 - Só a rota de palavras exige chave. **Não** coloque a `API_KEY` no navegador.
 - Quem joga se identifica por um código aleatório guardado no navegador (sem senha). Serve para reconectar na mesma sala, não é uma conta.
 - Há limite de mensagens por segundo, de tamanho e de salas (`MAX_ROOMS`). Salas paradas há 7 dias são apagadas.
-- Cada sala aceita 2 jogadores; quem entra depois só assiste.
+- Cada sala aceita 2 jogadores (Dupla) ou 4 (Turma); quem entra depois só assiste. Criar uma sala Turma leva cerca de 1 segundo, porque o servidor monta a grade na hora.
 - O apelido é visível para quem estiver na sala.
 
 ## Ideias para depois
 
-Contas de usuário, mais de 2 jogadores por sala, grades maiores (mude `R`/`C` em `lib/generator.js`), categorias de palavras, ranking, tela de administração para aprovar palavras.
+Contas de usuário, grades ainda maiores (mude `R`/`C` em `lib/generator.js`), categorias de palavras, ranking, tela de administração para aprovar palavras.

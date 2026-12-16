@@ -88,5 +88,25 @@ a.send({ t: 'leave' }); c3.send({ t: 'leave' }); await wait(); await wait();
 assert.equal(rooms.get(code), null, 'sala vazia é removida');
 // jogada inválida: letra que o jogador não tem
 
+// --- modo Turma: 4 jogadores, tabuleiro maior ---
+const names = ['Ana', 'Bia', 'Caio', 'Duda', 'Eva'];
+const sq = names.map((n) => client(n)); await Promise.all(sq.map((c) => c.open));
+sq[0].send({ t: 'create', mode: 'squad', name: 'Ana', token: sq[0].token }); await sq[0].next();
+const scode = sq[0].puz.code, sroom = rooms.get(scode);
+assert.equal(sroom.max, 4); assert.ok(sq[0].puz.puz.R >= 13 && sq[0].puz.puz.C >= 9, 'tabuleiro da turma é maior');
+for (const c of sq.slice(1)) { c.send({ t: 'join', code: scode, name: c.name, token: c.token }); await wait(); await wait(); }
+assert.equal(sroom.players.length, 4, 'até 4 jogadores'); assert.equal(sq[4].state.you, null, 'o 5º só assiste');
+assert.equal(new Set(sroom.players.map((p) => p.kind)).size, 4, 'cada jogador tem um bichinho diferente');
+let sturns = 0;
+while (!sroom.won() && sturns < 600) {
+  const act = sroom.active(), cl = sq.find((c) => c.name === act.name);
+  const rack = cl.state.rack, open = Object.keys(sroom.sol).filter((k) => !sroom.board[k]), pend = {}, uc = new Set();
+  rack.forEach((L, i) => { if (!L) return; const k = open.find((x) => sroom.sol[x] === L && !uc.has(x)); if (k) { pend[k] = i; uc.add(k); } });
+  cl.send({ t: 'pend', pend }); await wait(); cl.send({ t: 'pass' }); await wait(); sturns++;
+}
+console.log(`turma: ${sroom.puz.R}x${sroom.puz.C}, ${sroom.puz.words.length} palavras, completa: ${sroom.won()} em ${sturns} turnos, pontos por jogador: ${sroom.players.map((p) => p.name + '=' + p.pts).join(' ')}`);
+assert.ok(sroom.won(), 'turma travou');
+sq[0].send({ t: 'again' }); await wait(); await wait(); assert.equal(sroom.round, 2); assert.equal(sroom.max, 4, 'modo mantido na nova rodada');
+console.log('rodada 2 da turma:', sroom.puz.R + 'x' + sroom.puz.C);
 console.log('OK ✔');
 process.exit(0);

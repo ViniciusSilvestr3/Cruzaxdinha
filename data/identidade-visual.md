@@ -27,10 +27,10 @@ O X é o centro da marca: duas barras que se cruzam, cada uma de uma cor, uma pa
 - **Nunito** (500 a 800): textos, dicas e mensagens.
 
 ## Personagens
-Um gatinho e um cachorrinho chibi, redondos e de bochechas rosadas. O primeiro a entrar é o gato, o segundo é o cachorro. Reagem com alegria, tristeza leve e sono.
+Quatro bichinhos chibi, redondos e de bochechas rosadas: gato, cachorro, coelho e urso. Cada jogador recebe um na ordem de entrada na sala. Reagem com alegria, tristeza leve e sono, e todos comemoram juntos quando uma palavra fecha.
 
 ## Tom de voz
 Acolhedor e curto, sem cobrança. "Sua vez! ✨", "Aguardando seu amigo", nunca "erro" ou "falha" para jogadas erradas.
 
 ## Sons e movimento
-Notas suaves em escala pentatônica, confete de estrelas e flores, bolinhas de luz subindo ao fundo. Nada brusco.
+Palavra completa é o grande momento: acorde ascendente com aplausos, faixa dourada com a palavra, letras brilhando e confete. Notas suaves em escala pentatônica, confete de estrelas e flores, bolinhas de luz subindo ao fundo. Nada brusco.
