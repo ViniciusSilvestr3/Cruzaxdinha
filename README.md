@@ -67,6 +67,18 @@ curl -X POST "$SERVER/api/words" -H "x-api-key: $API_KEY" -H "content-type: appl
 
 Cada sala nova sorteia palavras do banco e gera uma grade diferente. Com menos de ~40 palavras distintas as grades se repetem; com 200+ quase nunca.
 
+## Modo Coop (campanha em equipe)
+
+Terceira opção ao criar a sala: **🤝 Coop**, de 1 a 4 jogadores, sem ranking. As estrelas são do time.
+
+- **Vida única:** quem coloca uma letra errada ao passar o turno cai (💀). Quem caiu perde a vez até ser ressuscitado. Se todos caírem, é derrota.
+- **Ressurreição:** qualquer jogador vivo pode ressuscitar um colega a qualquer momento, **sacrificando 1 espaço da própria mão** (7 → 6 → 5 → 4 → 3). Com 3 espaços ninguém mais ressuscita. A letra sacrificada volta ao saco, e a mão menor vale para as próximas fases.
+- **Troca entre jogadores:** as mãos são abertas. Com **🔁 Trocar com amigo** você escolhe uma letra sua e uma letra do colega e a troca é imediata, sem esperar turno (intervalo de 5 s; não vale com colega caído nem com letra já colocada no tabuleiro).
+- **Fases com dificuldade crescente:** 1 Aquecimento (8×7, palavras curtas, 120 s) → 2 Trilha (9×8, 105 s) → 3 Montanha (10×8, 90 s) → 4 Tempestade (12×9, palavras longas, 75 s) → 5 **Chefão** temático (Ciência, Natureza, História ou Artes, sorteado por campanha). No chefão os turnos têm 60 s e cada erro **apaga uma letra já confirmada** do tabuleiro (efeito "eco"). Ao fechar uma fase todos voltam à vida; a mão reduzida continua.
+- **Estrelas do time:** 10 por letra, +50 por palavra, bônus de mão limpa e de sequência, mais bônus ao concluir cada fase.
+- **Fim:** vitória no chefão dá medalha pelo número de quedas (0 = ouro, até 2 = prata, mais = bronze). Na derrota dá para tentar a fase de novo ou recomeçar a campanha.
+- Os temas do chefão ficam em `data/themes.json` (listas de respostas que já existem no banco).
+
 ## Publicar na web
 
 O servidor precisa de um **disco persistente** para o arquivo SQLite (senão o banco e as salas somem ao reiniciar). Confira nos sites das hospedagens os planos e preços atuais, que mudam.

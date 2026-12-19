@@ -188,5 +188,102 @@ console.log(`turma: ${sroom.puz.R}x${sroom.puz.C}, ${sroom.puz.words.length} pal
 assert.ok(sroom.won(), 'turma travou');
 sq[0].send({ t: 'again' }); await wait(); await wait(); assert.equal(sroom.round, 2); assert.equal(sroom.max, 4, 'modo mantido na nova rodada');
 console.log('rodada 2 da turma:', sroom.puz.R + 'x' + sroom.puz.C);
+// --- modo Coop: vida única, ressurreição, troca livre, fases e chefão ---
+{
+  process.env.COOP_TEST = '1';
+  const names = ['Ana', 'Bia', 'Caio'];
+  const cs = names.map((n) => client('C' + n)); await Promise.all(cs.map((c) => c.open));
+  cs[0].send({ t: 'create', mode: 'coop', name: 'Ana', token: cs[0].token }); await cs[0].next();
+  const cc = cs[0].puz.code, cr = rooms.get(cc);
+  assert.equal(cr.mode, 'coop'); assert.equal(cr.phase, 0); assert.equal(cr.status, 'playing');
+  for (const c of cs.slice(1)) { c.send({ t: 'join', code: cc, name: c.name.slice(1), token: c.token }); await wait(); await wait(); }
+  assert.equal(cr.players.length, 3);
+  const byId = (id) => cs.find((c) => cr.players.find((p) => p.id === id && p.token === c.token));
+  const st0 = cs[0].state; await wait();
+  assert.ok(cs[0].state.coop && cs[0].state.coop.total === 5, 'estado traz a campanha');
+  assert.ok(cs[0].state.order.every((p) => Array.isArray(p.hand) && p.alive === true && p.cap === 7), 'mãos visíveis, todos vivos, 7 espaços');
+  const w = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // 1) errar uma letra = perde a única vida; a vez pula quem caiu
+  const a1 = cr.active(), c1 = byId(a1.id);
+  const openCells = Object.keys(cr.sol);
+  const wrongCell = openCells.find((k) => cr.sol[k] !== a1.rack[0]);
+  c1.send({ t: 'pend', pend: { [wrongCell]: 0 } }); await wait();
+  c1.send({ t: 'pass' }); await wait(); await wait();
+  assert.equal(a1.alive, false, 'quem erra cai'); assert.equal(cr.deaths, 1);
+  assert.notEqual(cr.active(), a1, 'a vez não fica com quem caiu');
+  assert.equal(cr.status, 'playing');
+  assert.ok(cs[0].state.order.find((p) => p.id === a1.id).alive === false);
+
+  // 2) tentar jogar morto é recusado; colega ressuscita gastando 1 espaço
+  c1.errors.length = 0; c1.send({ t: 'pend', pend: { [openCells[0]]: 0 } }); await wait();
+  const reviver = cr.active(), rc = byId(reviver.id), before = reviver.cap;
+  assert.equal(before, 7);
+  rc.errors.length = 0; rc.send({ t: 'revive', target: reviver.id, idx: 0 }); await wait();
+  assert.ok(rc.errors[0], 'não dá para ressuscitar quem está vivo');
+  rc.errors.length = 0; rc.send({ t: 'revive', target: a1.id, idx: 6 }); await wait(); await wait();
+  assert.equal(rc.errors.length, 0, 'ressurreição válida: ' + rc.errors);
+  assert.equal(a1.alive, true, 'colega voltou'); assert.equal(reviver.cap, 6, 'ressuscitar custa 1 espaço'); assert.equal(reviver.rack.length, 6);
+  assert.equal(cr.revives, 1);
+  assert.equal(rc.state.rack.length, 6, 'o cliente vê a mão menor');
+
+  // 3) o custo é gradual até o mínimo (3): depois disso não ressuscita mais
+  reviver.cap = 4; reviver.rack = reviver.rack.slice(0, 4); a1.alive = false;
+  rc.errors.length = 0; rc.send({ t: 'revive', target: a1.id, idx: 0 }); await wait(); await wait();
+  assert.equal(reviver.cap, 3); assert.equal(a1.alive, true);
+  a1.alive = false; rc.errors.length = 0; rc.send({ t: 'revive', target: a1.id, idx: 0 }); await wait();
+  assert.ok(/mínimo/.test(rc.errors[0] || ''), 'no mínimo de espaços não ressuscita: ' + rc.errors[0]);
+  a1.alive = true;
+
+  // 4) troca livre de letras, sem depender da vez; respeita vivo, cooldown e letras já postas
+  const [pA, pB] = [cr.players[0], cr.players[1]], cA = byId(pA.id), cB = byId(pB.id);
+  const giveL = pA.rack[1], takeL = pB.rack[2]; cA.errors.length = 0;
+  cA.send({ t: 'trade', target: pB.id, give: 1, take: 2 }); await wait(); await wait();
+  assert.equal(cA.errors.length, 0, 'troca válida: ' + cA.errors);
+  assert.equal(pA.rack[1], takeL); assert.equal(pB.rack[2], giveL, 'as letras trocaram de dono');
+  cA.send({ t: 'trade', target: pB.id, give: 0, take: 0 }); await wait();
+  assert.ok(/Aguarde/.test(cA.errors.at(-1) || ''), 'cooldown entre trocas');
+  pA.lastTrade = 0; pB.alive = false; cA.errors.length = 0;
+  cA.send({ t: 'trade', target: pB.id, give: 0, take: 0 }); await wait();
+  assert.ok(/fora de combate/.test(cA.errors[0] || ''), 'não troca com quem caiu'); pB.alive = true;
+  assert.ok(cA.state.order.every((p) => Array.isArray(p.hand)), 'mãos abertas no coop');
+
+  // 5) fase concluída → próxima fase, mais difícil; mãos reduzidas e estrelas continuam
+  const startScore = cr.score, p0len = cr.puz.words.length, R0 = cr.puz.R;
+  cr.board = { ...cr.sol }; cr.status = 'clear'; rooms.broadcast(cr); await wait();
+  assert.equal(cs[0].state.status, 'clear'); assert.ok(cs[0].state.won);
+  cs[0].send({ t: 'again', how: 'next' }); await wait(); await wait(); await w(100);
+  assert.equal(cr.phase, 1); assert.equal(cr.status, 'playing'); assert.ok(Object.keys(cr.board).length === 0);
+  assert.ok(cr.players.every((p) => p.alive), 'todos voltam vivos na fase nova');
+  assert.equal(reviver.cap, 3, 'a mão reduzida continua'); assert.equal(reviver.rack.length, 3);
+  assert.ok(cr.puz.R >= R0, 'a fase seguinte não é menor');
+  cs[1].errors.length = 0; cs[1].send({ t: 'again', how: 'next' }); await wait(); assert.equal(cr.phase, 1, 'só avança quando a fase foi concluída');
+
+  // 6) chefão temático: cada erro apaga uma letra do tabuleiro
+  await (async () => { for (let ph = 2; ph <= 4; ph++) { cr.board = { ...cr.sol }; cr.status = 'clear'; const r = rooms.coopAdvance(cr, 'next'); assert.ok(r.ok, 'avançar fase ' + ph + ': ' + r.error); } })();
+  assert.equal(cr.phase, 4); assert.ok(cr.phaseInfo().boss); assert.ok(cr.theme, 'o chefão tem tema');
+  const themeWords = new Set(JSON.parse(fs.readFileSync(new URL('../data/themes.json', import.meta.url)))[cr.theme].words);
+  const inTheme = cr.puz.words.filter((x) => themeWords.has(x.a)).length;
+  console.log(`chefão: tema ${cr.theme}, ${inTheme}/${cr.puz.words.length} palavras do tema, tabuleiro ${cr.puz.R}x${cr.puz.C}`);
+  assert.ok(inTheme / cr.puz.words.length >= 0.8, 'o chefão usa palavras do tema');
+  const keys = Object.keys(cr.sol); cr.board = Object.fromEntries(keys.slice(0, 6).map((k) => [k, cr.sol[k]]));
+  const boss = cr.active(), bcl = byId(boss.id), wrong = keys.find((k) => !cr.board[k] && cr.sol[k] !== boss.rack[0]);
+  const nBefore = Object.keys(cr.board).length;
+  boss.pend = { [wrong]: 0 }; assert.ok(cr.pass(boss)); rooms.broadcast(cr); await wait();
+  assert.equal(Object.keys(cr.board).length, nBefore - 1, 'erro no chefão apaga uma letra do tabuleiro');
+  assert.ok(cr.ev.eco && cr.ev.dead);
+
+  // 7) derrota quando todos caem; tentar de novo revive todos; reiniciar volta ao começo
+  cr.players.forEach((p) => { p.alive = false; }); cr.status = 'defeat'; rooms.broadcast(cr); await wait();
+  assert.equal(cs[0].state.status, 'defeat');
+  cs[0].send({ t: 'again', how: 'retry' }); await wait(); await wait(); await w(100);
+  assert.equal(cr.status, 'playing'); assert.equal(cr.phase, 4); assert.ok(cr.players.every((p) => p.alive));
+  cr.status = 'defeat'; cs[0].send({ t: 'again', how: 'restart' }); await wait(); await wait(); await w(100);
+  assert.equal(cr.phase, 0); assert.equal(cr.score, 0); assert.ok(cr.players.every((p) => p.cap === 7 && p.alive), 'campanha nova: mãos cheias, estrelas zeradas');
+  // vitória no chefão
+  cr.phase = 4; cr.board = { ...cr.sol }; cr.status = 'victory'; rooms.broadcast(cr); await wait();
+  assert.equal(cs[0].state.status, 'victory');
+  console.log('coop: vida única, ressurreição (custa espaço), troca livre, fases, chefão temático, derrota e vitória OK');
+}
 console.log('OK ✔');
 process.exit(0);

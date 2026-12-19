@@ -74,7 +74,8 @@ const cleanName = (s) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').trim(
 const validToken = (t) => typeof t === 'string' && /^[A-Za-z0-9_-]{16,64}$/.test(t);
 const validCode = (c) => typeof c === 'string' && /^[A-Za-z]{4}$/.test(c);
 
-const joinedMsg = (room, p) => JSON.stringify({ t: 'joined', code: room.code, you: p?.id || null, round: room.round || 1, puz: room.clientPuzzle() });
+const note = (room, p, msg) => { for (const s of room.sockets.get(p.id) || []) if (s.readyState === 1) s.send(JSON.stringify({ t: 'note', msg })); };
+const joinedMsg = (room, p) => JSON.stringify({ t: 'joined', code: room.code, you: p?.id || null, round: room.round || 1, rev: room.rev || 0, phase: room.phase || 0, puz: room.clientPuzzle() });
 
 function attach(ws, room, token, name) {
   const p = room.addPlayer(token, name);
@@ -107,7 +108,7 @@ wss.on('connection', (ws) => {
       let r;
       if (m.t === 'create') {
         if (rooms.map.size >= MAX_ROOMS) return err('Servidor cheio, tente mais tarde.');
-        const res = rooms.create(m.mode === 'squad' ? 'squad' : 'duo');
+        const res = rooms.create(['squad', 'coop'].includes(m.mode) ? m.mode : 'duo');
         if (res.error) return err(res.error);
         r = res.room;
       } else {
@@ -120,11 +121,28 @@ wss.on('connection', (ws) => {
     if (!room) return;
     if (m.t === 'pend' && player) { if (room.setPend(player, m.pend)) rooms.broadcast(room); else ws.send(JSON.stringify(room.viewFor(player))); }
     else if (m.t === 'again' && player) {
-      if (!room.won()) return;
-      const r = rooms.newRound(room);
-      if (r.error) return err(r.error);
+      if (room.isCoop()) {
+        const r = rooms.coopAdvance(room, m.how);
+        if (r.error) return err(r.error);
+      } else {
+        if (!room.won()) return;
+        const r = rooms.newRound(room);
+        if (r.error) return err(r.error);
+      }
       for (const p of room.players) for (const s of room.sockets.get(p.id) || []) if (s.readyState === 1) s.send(joinedMsg(room, p));
       for (const s of room.spectators) if (s.readyState === 1) s.send(joinedMsg(room, null));
+      rooms.broadcast(room);
+    } else if (m.t === 'revive' && player) {
+      const r = room.revive(player, m.target, m.idx);
+      if (!r.ok) return err(r.reason);
+      note(room, player, `💖 Você ressuscitou ${r.target.name} e agora tem ${r.cap} espaços na mão.`);
+      note(room, r.target, `💖 ${player.name} ressuscitou você!`);
+      rooms.broadcast(room);
+    } else if (m.t === 'trade' && player) {
+      const r = room.trade(player, m.target, m.give, m.take);
+      if (!r.ok) return err(r.reason);
+      note(room, player, `🔁 Você deu ${r.gave} e pegou ${r.got} de ${r.with.name}.`);
+      note(room, r.with, `🔁 ${player.name} trocou: deu ${r.gave} e pegou o seu ${r.got}.`);
       rooms.broadcast(room);
     } else if (m.t === 'leave') {
       if (player) { room.sockets.get(player.id)?.delete(ws); if (!room.sockets.get(player.id)?.size) room.sockets.delete(player.id); room.leave(player.token); }
